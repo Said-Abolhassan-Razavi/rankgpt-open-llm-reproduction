@@ -1,0 +1,18 @@
+<section id="contributions">
+<div class="head">
+<p class="eyebrow">THE PAPER · WHAT THEY DID</p>
+<h2>Three contributions</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="ct">1 · A new way to prompt</p><p class="cb">Permutation generation: the LLM writes the passages in order instead of scoring them, and a sliding window covers 100 passages.</p></div>
+<div class="card"><p class="ct">2 · A broad evaluation</p><p class="cb">ChatGPT and GPT-4 on TREC DL19/DL20, 8 BEIR datasets, Mr.TyDi in 10 languages, and a new test set, NovelEval.</p></div>
+<div class="card"><p class="ct">3 · Distillation</p><p class="cb">ChatGPT’s rankings of 10K MS MARCO queries train a small re-ranker that beats a 3B supervised model on BEIR.</p></div>
+</div>
+<div class="points">
+<div class="stat"><p class="big">+2.7</p><p class="cap">TREC: GPT-4 over the best supervised re-ranker (nDCG@10)</p></div>
+<div class="stat"><p class="big">+2.3</p><p class="cap">BEIR, 8 datasets: same comparison</p></div>
+<div class="stat"><p class="big">+2.7</p><p class="cap">Mr.TyDi, 10 languages: same comparison</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Sun et al. 2023, Section 1</p><p class="fl">4</p></div>
+<aside>SAY: The paper makes three contributions. One: a new way to prompt the model. Instead of asking for a score for each passage, it asks the model to write the passages in order. Two: a large evaluation of ChatGPT and GPT-4 on standard benchmarks, TREC and BEIR, on ten languages, and on a new test set called NovelEval. Three: distillation, which means using ChatGPT’s rankings to train a small and cheap model. The headline result is at the bottom: with only a prompt, GPT-4 beats the best trained re-ranker by about 2 to 3 points on all three benchmarks.</aside>
+</section>

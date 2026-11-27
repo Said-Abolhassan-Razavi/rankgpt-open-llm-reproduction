@@ -1,3 +1,15 @@
+# Python
 .venv/
 __pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local tool folders
 .sixth/
+
+# Large or downloadable data of the main reproduction (rebuilt by its scripts)
+rankzephyr-testbed/rankgpt-repro/data/processed/
+rankzephyr-testbed/rankgpt-repro/data/raw/beir/
+rankzephyr-testbed/rankgpt-repro/data/raw/marco10k/
+rankzephyr-testbed/rankgpt-repro/models/
+rankzephyr-testbed/pair13-submission/runs/

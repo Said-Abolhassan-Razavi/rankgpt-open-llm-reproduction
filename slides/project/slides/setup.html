@@ -1,0 +1,29 @@
+<section id="setup">
+<div class="head">
+<p class="eyebrow">OUR REPRODUCTION · SETUP</p>
+<h2>What we kept, and what we had to change</h2>
+</div>
+<div class="two">
+<div class="panel blue">
+<p class="ct">Kept from the paper</p>
+<ul class="say">
+<li>The method: rank 20 passages, answer only with ids</li>
+<li>The sliding window: 20 passages, step 10, bottom to top</li>
+<li>The parser: repeats dropped, missing ids added back</li>
+<li>Datasets from the paper: NovelEval, SciFact, NFCorpus</li>
+</ul>
+</div>
+<div class="panel">
+<p class="ct">Changed, and why</p>
+<ul class="say">
+<li>GPT-3.5 / GPT-4 → RankZephyr-7B: no API budget</li>
+<li>Top 100 → top 50: half the cost</li>
+<li>300 words → about 110 per passage: 4,096-token limit</li>
+<li>Pyserini BM25 → the class testbed’s BM25: to compare with the class</li>
+</ul>
+</div>
+</div>
+<p class="takeaway">Every change is written down, and each one has a reason.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">11</p></div>
+<aside>SAY: Now our reproduction. On the left is what we kept from the paper: the same idea, ranking 20 passages and answering only with their numbers; the same sliding window of 20 with a step of 10, from the bottom of the list to the top; the same way of reading the answer; and three of the paper’s datasets. On the right is what we had to change. We had no money for the OpenAI API, so we used an open model, RankZephyr, with 7 billion parameters. To save time we re-rank the top 50 instead of the top 100. The model can only read 4,096 tokens, so each passage is cut to about 110 words instead of 300. And we use the class testbed’s BM25, so our numbers can be compared with the rest of the class. Every change is written down, and each one has a reason.</aside>
+</section>

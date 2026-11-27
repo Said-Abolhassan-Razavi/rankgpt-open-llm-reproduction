@@ -1,0 +1,20 @@
+<section id="distillours">
+<div class="head">
+<p class="eyebrow">OUR REPRODUCTION · DISTILLATION, SMALL SCALE</p>
+<h2>ChatGPT’s rankings teach; binary labels do not</h2>
+</div>
+<table>
+<tr><th style="width:44%">Model (nDCG@10)</th><th style="width:14%; text-align:right">SciFact</th><th style="width:14%; text-align:right">NFCorpus</th><th style="width:14%; text-align:right">ArguAna</th><th style="width:14%; text-align:right">NovelEval</th></tr>
+<tr><td>Cross-encoder ce (all of MS MARCO)</td><td style="text-align:right">68.8</td><td style="text-align:right">34.7</td><td style="text-align:right">42.2</td><td style="text-align:right">77.1</td></tr>
+<tr class="ours"><td>Student on ChatGPT’s rankings</td><td style="text-align:right">64.5</td><td style="text-align:right">33.6</td><td style="text-align:right">27.9</td><td style="text-align:right">72.5</td></tr>
+<tr><td>Student on MS MARCO labels</td><td style="text-align:right">21.6</td><td style="text-align:right">22.4</td><td style="text-align:right">2.5</td><td style="text-align:right">42.1</td></tr>
+</table>
+<p class="small">Student: MiniLM-L6 (22M parameters), RankNet loss, the paper’s released ChatGPT rankings of the same 10K MS MARCO queries, 2 epochs, BM25 top 50. Against the cross-encoder: SciFact −4.3 (p = 0.002), NFCorpus −1.1 (p = 0.024).</p>
+<div class="points">
+<div class="point"><p class="pt">Same direction as the paper</p><p class="pb">Paper (DeBERTa-large, BEIR avg): 53.0 from ChatGPT’s rankings, 42.6 from labels.</p></div>
+<div class="point"><p class="pt">But not the same height</p><p class="pb">Our student is 20 times smaller than the paper’s and stays below the cross-encoder.</p></div>
+<div class="point"><p class="pt">Why labels fail</p><p class="pb">One relevant passage per query gives a weak signal; a full ranking of 20 gives many pairs.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">16</p></div>
+<aside>SAY: We also redid the paper’s distillation, at a small scale. The authors published ChatGPT’s rankings for their 10,000 training queries. We used them to train a very small model, MiniLM with 22 million parameters. We also trained the same model on the normal MS MARCO labels for the same queries. The result goes in the same direction as the paper: trained on ChatGPT’s rankings, the student works, for example 64.5 on SciFact; trained on the labels, it collapses to 21.6. But our student is about 20 times smaller than the paper’s, and it stays a little below the cross-encoder. Our guess for why the labels fail: one relevant passage per query is a weak signal, while a full ranking of 20 passages gives much more information. That is a hypothesis; we did not test it.</aside>
+</section>

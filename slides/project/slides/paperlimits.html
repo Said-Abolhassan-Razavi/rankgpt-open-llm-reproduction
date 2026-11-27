@@ -1,0 +1,15 @@
+<section id="paperlimits" class="alt">
+<div class="head">
+<p class="eyebrow">THE PAPER · ITS OWN LIMITATIONS</p>
+<h2>What the authors say they did not show</h2>
+</div>
+<div class="grid2">
+<div class="card"><p class="ct">Closed models</p><p class="cb">The results rely on ChatGPT and GPT-4 through a paid API; the open models they tried lagged behind.</p></div>
+<div class="card"><p class="ct">Only the second stage</p><p class="cb">The method re-ranks BM25’s list: a passage BM25 does not find can never come back.</p></div>
+<div class="card"><p class="ct">Sensitive to the starting order</p><p class="cb">Starting from a random order drops GPT-3.5 from 65.8 to 25.2 on DL19.</p></div>
+<div class="card"><p class="ct">Expensive at scale</p><p class="cb">Even the authors run GPT-4 on BEIR only over GPT-3.5’s top 30, to cut the cost.</p></div>
+</div>
+<p class="takeaway">Our question: does the method still work with an open model, on a laptop?</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Limitations section and Table 5</p><p class="fl">10</p></div>
+<aside>SAY: The authors are honest about four limits. First, everything depends on closed models behind a paid API; the open models they tried in 2023 were much worse. Second, the method only re-orders what BM25 found; if BM25 misses a passage, it is lost. Third, it depends on the starting order: if GPT-3.5 starts from a random list instead of the BM25 list, its score on DL19 falls from 65.8 to 25.2. Fourth, it is expensive, so even the authors used GPT-4 only on a short list. The first limit gives us our question for part two: does the method still work with an open model, on a normal laptop?</aside>
+</section>

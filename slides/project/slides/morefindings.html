@@ -1,0 +1,32 @@
+<section id="morefindings" class="alt">
+<div class="head">
+<p class="eyebrow">BACKUP · THE PAPER · TWO MORE FINDINGS (TABLES 2 AND 5)</p>
+<h2>Weaker in some languages, fragile to the starting order</h2>
+</div>
+<div class="grid2">
+<div class="card blue">
+<p class="ct">Mr.TyDi: 10 languages</p>
+<table class="compact">
+<tr><th style="width:70%">Average nDCG@10, first 100 queries per language</th><th style="width:30%; text-align:right">nDCG@10</th></tr>
+<tr><td>BM25</td><td style="text-align:right">38.10</td></tr>
+<tr><td>mmarcoCE (trained multilingual cross-encoder)</td><td style="text-align:right">60.28</td></tr>
+<tr><td>gpt-3.5-turbo</td><td style="text-align:right">55.96</td></tr>
+<tr><td>gpt-4</td><td style="text-align:right">62.93</td></tr>
+</table>
+<p class="cb">GPT-4 still trails the trained model in Bengali, Telugu and Thai, scripts that need many tokens per word.</p>
+</div>
+<div class="card">
+<p class="ct">The starting order matters (TREC DL19)</p>
+<table class="compact">
+<tr><th style="width:70%">gpt-3.5-turbo, sliding window over 100</th><th style="width:30%; text-align:right">nDCG@10</th></tr>
+<tr><td>Starting from the BM25 order</td><td style="text-align:right">65.80</td></tr>
+<tr><td>Starting from a random order</td><td style="text-align:right">25.17</td></tr>
+<tr><td>Starting from the reverse order</td><td style="text-align:right">32.77</td></tr>
+<tr><td>Re-ranking twice</td><td style="text-align:right">66.62</td></tr>
+</table>
+<p class="cb">One pass from the bottom cannot repair a bad list: a good passage starting near the end can only climb so far.</p>
+</div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Sun et al. 2023, Tables 2 and 5</p><p class="fl">21</p></div>
+<aside>About 2 minutes; optional if time is short. Left: in other languages GPT-4 beats a multilingual cross-encoder on average, but not in Bengali, Telugu and Thai; the paper links this to those scripts using many tokens, so fewer passages fit. Right, and more important for us: the method depends on its starting list. With BM25’s order GPT-3.5 gets 65.8 on DL19; with a random order, 25.2. The paper lists this sensitivity as a limitation. Keep it in mind for our NovelEval results, where the order hardly mattered, but there the list is only 20 passages, one window.</aside>
+</section>

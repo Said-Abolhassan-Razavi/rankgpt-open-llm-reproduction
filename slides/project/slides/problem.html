@@ -1,0 +1,13 @@
+<section id="problem" class="alt">
+<div class="head">
+<p class="eyebrow">THE PROBLEM</p>
+<p class="statement">Re-rankers are trained on large labelled sets. Can a chat LLM re-rank search results with no training at all?</p>
+</div>
+<div class="points">
+<div class="point"><p class="pt">Search has two stages</p><p class="pb">BM25 quickly finds about 100 candidates; a re-ranker puts the best ones on top.</p></div>
+<div class="point"><p class="pt">Re-rankers need labels</p><p class="pb">The usual ones are trained on MS MARCO: hundreds of thousands of judged queries.</p></div>
+<div class="point"><p class="pt">Scores may be memory</p><p class="pb">A model that saw the benchmark during training can look good without ranking well.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">2</p></div>
+<aside>SAY: First, the problem. A search engine works in two steps. First, a fast method like BM25 finds about 100 candidate passages. Then a re-ranker puts the best ones at the top. The best re-rankers are trained on large labelled datasets, like MS MARCO, with hundreds of thousands of judged queries. The paper asks a simple question: can a chat model like ChatGPT or GPT-4 do this re-ranking with only a prompt, and no training at all? And there is a second worry: if a model looks good, maybe it just remembers the test sets from its training data. The paper addresses both questions.</aside>
+</section>

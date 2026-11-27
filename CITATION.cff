@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this reproduction, please cite it as below, and cite the original paper."
+title: "RankGPT, reproduced on a laptop: listwise LLM re-ranking with open 7B models"
+type: software
+authors:
+  - family-names: "Razavi"
+    given-names: "Said Abolhassan"
+  - family-names: "Wang"
+    given-names: "Zening"
+date-released: 2026-11-27
+license: Apache-2.0
+repository-code: "https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction"
+keywords:
+  - information retrieval
+  - re-ranking
+  - large language models
+  - reproducibility
+references:
+  - type: article
+    title: "Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agent"
+    authors:
+      - family-names: "Sun"
+        given-names: "Weiwei"
+      - family-names: "Yan"
+        given-names: "Lingyong"
+      - family-names: "Ma"
+        given-names: "Xinyu"
+      - family-names: "Ren"
+        given-names: "Pengjie"
+      - family-names: "Yin"
+        given-names: "Dawei"
+      - family-names: "Ren"
+        given-names: "Zhaochun"
+    year: 2023
+    url: "https://arxiv.org/abs/2304.09542"

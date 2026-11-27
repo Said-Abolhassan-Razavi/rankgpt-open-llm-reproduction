@@ -1,0 +1,16 @@
+<section id="gains">
+<div class="head">
+<p class="eyebrow">OUR REPRODUCTION · COMPARED WITH THE PAPER</p>
+<h2>Our gains over BM25 are close to the paper’s</h2>
+</div>
+<table>
+<tr><th style="width:16%">Dataset</th><th style="width:26%; text-align:right">Ours: BM25 → RankZephyr</th><th style="width:20%; text-align:right">Our gain</th><th style="width:19%; text-align:right">Paper: gpt-3.5</th><th style="width:19%; text-align:right">Paper: gpt-4</th></tr>
+<tr><td>SciFact</td><td style="text-align:right">67.6 → 74.0</td><td style="text-align:right">+6.4</td><td style="text-align:right">+2.5</td><td style="text-align:right">+7.1</td></tr>
+<tr><td>NFCorpus</td><td style="text-align:right">32.1 → 36.1</td><td style="text-align:right">+4.0</td><td style="text-align:right">+4.9</td><td style="text-align:right">+7.7</td></tr>
+<tr><td>ArguAna</td><td style="text-align:right">51.6 → 50.4</td><td style="text-align:right">about −1</td><td style="text-align:right">not in paper</td><td style="text-align:right">not in paper</td></tr>
+</table>
+<p class="small">nDCG@10 × 100. Gain = re-ranker minus BM25 on the same candidates. Ours: testbed BM25, top 50, all queries (SciFact and NFCorpus significant, ArguAna not). Paper: Pyserini BM25, top 100 (Table 1).</p>
+<p class="takeaway">SciFact: between GPT-3.5 and GPT-4. NFCorpus: a little below both.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">15</p></div>
+<aside>SAY: Can we compare our numbers with the paper’s? Not directly, because our BM25 is a different program from theirs. So we compare the gain: how much each re-ranker adds on top of its own BM25. On SciFact our model adds 6.4 points. The paper’s GPT-3.5 adds 2.5 and GPT-4 adds 7.1, so we are in between. On NFCorpus we add 4.0, a little less than GPT-3.5 with 4.9. ArguAna is not in the paper. So the reproduction works: an open model on a laptop gives gains of the same size as the paper’s GPT models.</aside>
+</section>

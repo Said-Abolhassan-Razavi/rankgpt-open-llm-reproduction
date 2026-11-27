@@ -1,0 +1,18 @@
+<section id="laptop">
+<div class="head">
+<p class="eyebrow">OUR REPRODUCTION · THE MODEL AND THE HARDWARE</p>
+<h2>Making a 7B ranker fit on an 8 GB laptop</h2>
+</div>
+<div class="grid3">
+<div class="card blue"><p class="ct">Why RankZephyr-7B</p><p class="cb">Open weights, no API. It is Zephyr-7B fine-tuned on RankGPT’s own GPT-3.5 and GPT-4 rankings: a distilled RankGPT. In 4-bit it fits in 8 GB.</p></div>
+<div class="card"><p class="ct">A hard 4,096-token limit</p><p class="cb">Longer prompts come back as “[ &gt; [ &gt; [” with 85% of the ids missing. Prompts up to 3.7k tokens always worked, so passages are cut to fit.</p></div>
+<div class="card"><p class="ct">Memory</p><p class="cb">Reading a 4k prompt at once peaks at 9.4 GB; Windows spills into system memory. Reading it in chunks of 512 tokens keeps the peak at 4.9 GB.</p></div>
+</div>
+<div class="points">
+<div class="stat"><p class="bigref">200 s</p><p class="cap">per window before (180–220 s)</p></div>
+<div class="stat"><p class="big">13.7 s</p><p class="cap">per window after chunked reading</p></div>
+<div class="stat"><p class="big">99.6%+</p><p class="cap">of windows return a valid ranking</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · RTX 4060 laptop GPU, 8 GB</p><p class="fl">12</p></div>
+<aside>SAY: Why did we choose RankZephyr? It is free and open, it runs on a laptop, and it was trained on rankings made by GPT-3.5 and GPT-4, so it is the closest open replacement for GPT-4. Compressed to 4 bits, it fits in 8 gigabytes of GPU memory. We had two technical problems. First, the model can only read 4,096 tokens; longer prompts gave nonsense answers, so we had to shorten the passages. Second, on our laptop a long prompt did not fit in GPU memory, and one window took more than three minutes. We fixed this by reading the prompt in smaller pieces: now one window takes about 14 seconds. And almost every answer, more than 99.6 percent, is a valid ranking.</aside>
+</section>

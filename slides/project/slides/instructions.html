@@ -1,0 +1,20 @@
+<section id="instructions">
+<div class="head">
+<p class="eyebrow">THE PAPER · THREE WAYS TO ASK AN LLM (TABLE 4)</p>
+<h2>Asking for an order beats asking for scores</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="ct">Query generation</p><p class="cb">Score a passage by how likely the LLM is to write the query from it. Needs token probabilities.</p></div>
+<div class="card"><p class="ct">Relevance generation</p><p class="cb">Ask “is this passage relevant?” for each passage; score by the probability of “yes”.</p></div>
+<div class="card blue"><p class="ct">Permutation generation</p><p class="cb">Show 20 passages at once and ask for their order. No scores at all: the paper’s method.</p></div>
+</div>
+<table class="compact">
+<tr><th style="width:40%">TREC DL19, nDCG@10</th><th style="width:20%; text-align:right">Relevance gen.</th><th style="width:20%; text-align:right">Query gen.</th><th style="width:20%; text-align:right">Permutation gen.</th></tr>
+<tr><td>text-curie-001 (about 6.7B)</td><td style="text-align:right">41.53</td><td style="text-align:right">49.76</td><td style="text-align:right">54.21</td></tr>
+<tr><td>text-davinci-003 (about 175B)</td><td style="text-align:right">50.58</td><td style="text-align:right">45.37</td><td style="text-align:right">61.50</td></tr>
+<tr><td>gpt-3.5-turbo</td><td style="text-align:right">not tested</td><td style="text-align:right">not tested</td><td style="text-align:right">65.80</td></tr>
+<tr class="hl"><td>gpt-4</td><td style="text-align:right">not tested</td><td style="text-align:right">not tested</td><td style="text-align:right">75.59</td></tr>
+</table>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Sun et al. 2023, Table 4 (BM25 on DL19: 50.58)</p><p class="fl">5</p></div>
+<aside>SAY: There are three ways to ask a language model to rank. The first two give each passage a score. Query generation asks: how likely is the model to write the query from this passage? Relevance generation asks: is this passage relevant, yes or no? The third way is the paper’s idea, permutation generation: show 20 passages at once and ask for their order. The table shows the result on TREC DL19. With the same model, davinci-003, ordering gets 61.5, while the two scoring methods get about 50 and 45. With the chat models it gets even better: 65.8 for GPT-3.5 and 75.6 for GPT-4. So asking for an order works better than asking for scores.</aside>
+</section>

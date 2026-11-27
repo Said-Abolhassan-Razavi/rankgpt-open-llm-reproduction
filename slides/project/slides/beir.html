@@ -1,0 +1,21 @@
+<section id="beir">
+<div class="head">
+<p class="eyebrow">BACKUP · THE PAPER · BEIR, DATASET BY DATASET (TABLE 1)</p>
+<h2>Strong on average, not everywhere</h2>
+</div>
+<table class="compact">
+<tr><th style="width:17%">nDCG@10</th><th style="width:9%; text-align:right">Covid</th><th style="width:9%; text-align:right">NFCorpus</th><th style="width:9%; text-align:right">Touche</th><th style="width:9%; text-align:right">DBPedia</th><th style="width:9%; text-align:right">SciFact</th><th style="width:9%; text-align:right">Signal</th><th style="width:9%; text-align:right">News</th><th style="width:10%; text-align:right">Robust04</th><th style="width:10%; text-align:right">Avg</th></tr>
+<tr><td>BM25</td><td style="text-align:right">59.47</td><td style="text-align:right">30.75</td><td style="text-align:right">44.22</td><td style="text-align:right">31.80</td><td style="text-align:right">67.89</td><td style="text-align:right">33.05</td><td style="text-align:right">39.52</td><td style="text-align:right">40.70</td><td style="text-align:right">43.42</td></tr>
+<tr><td>monoT5 (3B)</td><td style="text-align:right">80.71</td><td style="text-align:right">38.97</td><td style="text-align:right">32.41</td><td style="text-align:right">44.45</td><td style="text-align:right">76.57</td><td style="text-align:right">32.55</td><td style="text-align:right">48.49</td><td style="text-align:right">56.71</td><td style="text-align:right">51.36</td></tr>
+<tr><td>Cohere Rerank-v2</td><td style="text-align:right">81.81</td><td style="text-align:right">36.36</td><td style="text-align:right">32.51</td><td style="text-align:right">42.51</td><td style="text-align:right">74.44</td><td style="text-align:right">29.60</td><td style="text-align:right">47.59</td><td style="text-align:right">50.78</td><td style="text-align:right">49.45</td></tr>
+<tr><td>gpt-3.5-turbo</td><td style="text-align:right">76.67</td><td style="text-align:right">35.62</td><td style="text-align:right">36.18</td><td style="text-align:right">44.47</td><td style="text-align:right">70.43</td><td style="text-align:right">32.12</td><td style="text-align:right">48.85</td><td style="text-align:right">50.62</td><td style="text-align:right">49.37</td></tr>
+<tr class="hl"><td>gpt-4 †</td><td style="text-align:right">85.51</td><td style="text-align:right">38.47</td><td style="text-align:right">38.57</td><td style="text-align:right">47.12</td><td style="text-align:right">74.95</td><td style="text-align:right">34.40</td><td style="text-align:right">52.89</td><td style="text-align:right">57.55</td><td style="text-align:right">53.68</td></tr>
+</table>
+<div class="points">
+<div class="point"><p class="pt">GPT-4 is best on 5 of 8</p><p class="pb">Covid, DBPedia, Signal, News and Robust04.</p></div>
+<div class="point"><p class="pt">monoT5-3B wins 2</p><p class="pb">SciFact and NFCorpus: the two BEIR datasets in our class testbed.</p></div>
+<div class="point"><p class="pt">BM25 wins Touche</p><p class="pb">Argument retrieval, where word overlap is a strong signal: compare our ArguAna result.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Sun et al. 2023, Table 1 · † GPT-4 re-ranks GPT-3.5’s top 30</p><p class="fl">20</p></div>
+<aside>About 1.5 minutes; can be shortened. The BEIR average hides differences. GPT-4 wins five of the eight datasets. The supervised monoT5-3B still wins SciFact and NFCorpus, which happen to be the two paper datasets we reproduce on the class testbed, so we should not expect a huge win there. And on Touche, argument retrieval, plain BM25 beats every re-ranker. We see the same pattern on ArguAna, also an argument dataset, later in our results.</aside>
+</section>

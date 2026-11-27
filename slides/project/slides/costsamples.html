@@ -1,0 +1,30 @@
+<section id="costsamples">
+<div class="head">
+<p class="eyebrow">BACKUP · OUR REPRODUCTION · COST, AND SAMPLE SIZE</p>
+<h2>Hours instead of minutes; full runs only</h2>
+</div>
+<div class="grid2">
+<div class="card">
+<p class="ct">Cost on a laptop</p>
+<div class="stat"><p class="big">13 h</p><p class="cap">3,898 windows at 13.5 s each</p></div>
+<table class="compact">
+<tr><th style="width:60%">Dataset</th><th style="width:40%; text-align:right">Time</th></tr>
+<tr><td>SciFact (300 queries)</td><td style="text-align:right">3.8 h</td></tr>
+<tr><td>NFCorpus (323 queries)</td><td style="text-align:right">4.2 h</td></tr>
+<tr><td>ArguAna (1,406 queries, top 20)</td><td style="text-align:right">5 h</td></tr>
+</table>
+<p class="cb">The spring cross-encoder scores the same candidates in minutes.</p>
+</div>
+<div class="card blue">
+<p class="ct">Small samples mislead</p>
+<table class="compact">
+<tr><th style="width:52%">NFCorpus, RankZephyr vs. cross-encoder</th><th style="width:24%; text-align:right">Δ nDCG@10</th><th style="width:24%; text-align:right">p</th></tr>
+<tr><td>First 50 queries</td><td style="text-align:right">−0.8</td><td style="text-align:right">0.68</td></tr>
+<tr><td>All 323 queries</td><td style="text-align:right">+1.4</td><td style="text-align:right">0.026</td></tr>
+</table>
+<p class="cb">A quick test on 50 queries pointed the wrong way. Every number in this talk is a full run over all test queries.</p>
+</div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">24</p></div>
+<aside>About 1.5 minutes; this answers Mathis. Cost: the full testbed run took about 13 hours of GPU time on a laptop, against minutes for the cross-encoder, for a gain of 1.4 to 8 points over it. For comparison, the paper reports about 40 dollars to rank 10,000 queries with GPT-3.5, and runs GPT-4 only on the top 30 to save money. Sample size: on the first 50 NFCorpus queries our model looked worse than the cross-encoder; on all 323 it is significantly better. That is why we only report full runs.</aside>
+</section>

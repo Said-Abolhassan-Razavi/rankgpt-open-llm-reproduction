@@ -7,7 +7,7 @@ separate timings for prompt reading and generation.
 
 NovelEval has 20 passages per query = exactly one window of 20, so there is one model call per query.
 
-Usage (from the RankGPT-main folder):
+Usage (from the qwen-zero-shot folder; the paper's code is read from ../upstream/RankGPT-main):
     python run_noveleval_local.py                 # ONE query (index 0)
     python run_noveleval_local.py --start 3       # one query, index 3
     python run_noveleval_local.py --limit 21      # all 21 queries
@@ -28,11 +28,13 @@ from pathlib import Path
 
 import pytrec_eval
 
-from rank_gpt import clean_response, create_permutation_instruction, receive_permutation, remove_duplicate
-
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "NovelEval"
-OUT_DIR = HERE.parent / "results"
+UPSTREAM = HERE.parent / "upstream" / "RankGPT-main"     # the paper authors' code, unchanged
+sys.path.insert(0, str(UPSTREAM))
+from rank_gpt import clean_response, create_permutation_instruction, receive_permutation, remove_duplicate  # noqa: E402
+
+DATA = UPSTREAM / "NovelEval"
+OUT_DIR = HERE / "results"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MAX_NEW_TOKENS = 300      # a ranking of 20 identifiers is about 100 tokens; this only stops a runaway answer
 

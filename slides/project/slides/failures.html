@@ -1,0 +1,16 @@
+<section id="failures" class="dark">
+<div class="head">
+<p class="eyebrow">WHAT DID NOT WORK</p>
+<h2>Six limits of our reproduction</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="ct">It is a distilled model</p><p class="cb">RankZephyr was fine-tuned on GPT-3.5 and GPT-4 rankings: we test distillation, not zero-shot ChatGPT.</p></div>
+<div class="card"><p class="ct">It reads about 60% of each abstract</p><p class="cb">A 4,096-token limit cuts passages to about 100–130 words (paper: 300). Our failure query loses its evidence this way.</p></div>
+<div class="card"><p class="ct">Top 50, not top 100</p><p class="cb">Chosen to halve the cost (ArguAna: top 20). Passages at ranks 51–100 cannot move up; the effect is not measured.</p></div>
+<div class="card"><p class="ct">No win over BM25 on ArguAna</p><p class="cb">Counter-arguments share many words with the argument: BM25 51.6, RankZephyr 50.4.</p></div>
+<div class="card"><p class="ct">It is slow</p><p class="cb">13.5 s per window: about 13 hours for the three datasets on a laptop GPU. The cross-encoder needs minutes.</p></div>
+<div class="card"><p class="ct">Memorisation not ruled out</p><p class="cb">BEIR may be in RankZephyr’s training data, and the model is newer than NovelEval (June 2023).</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">18</p></div>
+<aside>SAY: Finally, what did not work, and the limits of our reproduction. One, the most important: our model was trained on GPT’s rankings. So our result supports the paper’s distillation idea more than its main claim, that a model with no training can do this. Two: the model can only read 4,096 tokens, so it sees only about 60 percent of each abstract; one of our demo queries fails exactly because of this. Three: we re-ranked the top 50, not the top 100, and we did not measure what that costs. Four: on ArguAna our model beats the cross-encoder but not plain BM25. Five: it is slow, about 13 hours on a laptop, where the cross-encoder needs minutes. Six: we cannot be sure the model never saw the test data. Thank you. Now we show the demo.</aside>
+</section>

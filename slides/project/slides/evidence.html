@@ -1,0 +1,25 @@
+<section id="evidence">
+<div class="head">
+<p class="eyebrow">THE PAPER · NOVELEVAL (TABLE 3)</p>
+<h2>A new test the models could not have memorised</h2>
+</div>
+<div class="duo">
+<div class="tablecol">
+<table>
+<tr><th style="width:46%">System</th><th style="width:18%; text-align:right">nDCG@1</th><th style="width:18%; text-align:right">nDCG@5</th><th style="width:18%; text-align:right">nDCG@10</th></tr>
+<tr><td>BM25</td><td style="text-align:right">33.33</td><td style="text-align:right">45.96</td><td style="text-align:right">55.77</td></tr>
+<tr><td>monoBERT (340M, trained)</td><td style="text-align:right">78.57</td><td style="text-align:right">70.65</td><td style="text-align:right">77.27</td></tr>
+<tr><td>monoT5 (3B, trained)</td><td style="text-align:right">83.33</td><td style="text-align:right">78.38</td><td style="text-align:right">84.62</td></tr>
+<tr><td>gpt-3.5-turbo (prompt only)</td><td style="text-align:right">76.19</td><td style="text-align:right">74.15</td><td style="text-align:right">75.71</td></tr>
+<tr class="hl"><td>gpt-4 (prompt only)</td><td style="text-align:right">85.71</td><td style="text-align:right">87.49</td><td style="text-align:right">90.45</td></tr>
+</table>
+</div>
+<div class="bigcol">
+<div class="stat"><p class="big">21</p><p class="cap">questions written after GPT-4’s release (June 2023), 20 passages each</p></div>
+<div class="stat"><p class="big">0%</p><p class="cap">of the questions answered by the LLMs without the passages</p></div>
+</div>
+</div>
+<p class="takeaway">Even on questions it could not know, GPT-4 ranks best.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Table 3 · passages from Google, labelled 0 / 1 / 2, shuffled</p><p class="fl">8</p></div>
+<aside>SAY: A fair question is: maybe GPT-4 is good only because it saw these benchmarks during training. To check this, the authors built a new test set, NovelEval. They wrote 21 questions about events after GPT-4 was released, in June 2023, and collected 20 passages for each from Google, labelled by hand. They checked that the language models could not answer these questions on their own. The passages are shuffled before re-ranking. The result: GPT-4 scores 90.5, better than every trained model, including monoT5 with 3 billion parameters at 84.6. GPT-3.5 is again weaker, at 75.7. So even on questions it could not know, GPT-4 ranks best. This is also the table we reproduce first.</aside>
+</section>

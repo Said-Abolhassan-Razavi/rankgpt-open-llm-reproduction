@@ -1,0 +1,20 @@
+<section id="promptsours" class="alt">
+<div class="head">
+<p class="eyebrow">BACKUP · OUR REPRODUCTION · PROMPTING METHODS, SMALL MODEL</p>
+<h2>At 780M parameters, the listwise method does not win</h2>
+</div>
+<table class="compact">
+<tr><th style="width:42%">Method (Flan-T5-large)</th><th style="width:15%; text-align:right">Ours</th><th style="width:15%; text-align:right">Setwise paper</th><th style="width:14%; text-align:right">Calls / query</th><th style="width:14%; text-align:right">s / query</th></tr>
+<tr><td>Relevance generation (yes / no)</td><td style="text-align:right">51.50</td><td style="text-align:right">50.4</td><td style="text-align:right">2</td><td style="text-align:right">1.8</td></tr>
+<tr><td>Query generation</td><td style="text-align:right">70.17</td><td style="text-align:right">64.4</td><td style="text-align:right">2</td><td style="text-align:right">1.7</td></tr>
+<tr class="ours"><td>Permutation generation (windows of 4)</td><td style="text-align:right">68.32</td><td style="text-align:right">65.0</td><td style="text-align:right">120</td><td style="text-align:right">32.0</td></tr>
+<tr><td>Listwise, likelihood</td><td style="text-align:right">66.79</td><td style="text-align:right">63.9</td><td style="text-align:right">120</td><td style="text-align:right">15.4</td></tr>
+<tr><td>Setwise, heapsort</td><td style="text-align:right">63.21</td><td style="text-align:right">62.0</td><td style="text-align:right">46</td><td style="text-align:right">8.7</td></tr>
+<tr><td>Setwise, bubblesort</td><td style="text-align:right">70.22</td><td style="text-align:right">63.6</td><td style="text-align:right">151</td><td style="text-align:right">32.6</td></tr>
+<tr><td>Pairwise, heapsort</td><td style="text-align:right">74.71</td><td style="text-align:right">67.1</td><td style="text-align:right">132</td><td style="text-align:right">27.2</td></tr>
+<tr><td>Pairwise, bubblesort</td><td style="text-align:right">75.90</td><td style="text-align:right">70.0</td><td style="text-align:right">339</td><td style="text-align:right">66.9</td></tr>
+</table>
+<p class="small">nDCG@10, SciFact. Ours: first 100 queries, BM25 top 50 (BM25 = 71.65, cross-encoder = 71.41). Setwise paper (Zhuang et al., SIGIR 2024): all queries, top 100 (BM25 = 67.9). Same ranking of the 8 methods in both.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">25</p></div>
+<aside>About 1.5 minutes; optional. The paper compared three prompting styles with GPT models. We extended this with a small open model, Flan-T5-large, and eight methods from a later paper, Setwise. Relevance generation is the worst by far, as in RankGPT. But at this size, permutation generation is below BM25 on these queries; only the pairwise methods beat BM25 and the cross-encoder, at hundreds of calls per query. Our values are higher than the Setwise paper’s because our 100-query subset is easier, but the order of the methods is the same. Message: the listwise idea needs a big model.</aside>
+</section>

@@ -1,0 +1,25 @@
+<section id="distillpaper">
+<div class="head">
+<p class="eyebrow">THE PAPER · DISTILLATION (TABLE 7)</p>
+<h2>A small student can beat its teacher</h2>
+</div>
+<div class="duo">
+<div class="bigcol">
+<div class="stat"><p class="big">53.0</p><p class="cap">BEIR avg: small DeBERTa trained on ChatGPT’s rankings</p></div>
+<div class="stat"><p class="bigref">49.4</p><p class="cap">BEIR avg: ChatGPT itself, the teacher</p></div>
+</div>
+<div class="tablecol">
+<table class="compact">
+<tr><th style="width:22%">Trained on</th><th style="width:36%">Model</th><th style="width:14%; text-align:right">DL19</th><th style="width:14%; text-align:right">DL20</th><th style="width:14%; text-align:right">BEIR avg</th></tr>
+<tr><td>none</td><td>BM25</td><td style="text-align:right">50.58</td><td style="text-align:right">47.96</td><td style="text-align:right">43.42</td></tr>
+<tr><td>none</td><td>ChatGPT (teacher)</td><td style="text-align:right">65.80</td><td style="text-align:right">62.91</td><td style="text-align:right">49.37</td></tr>
+<tr><td>MS MARCO</td><td>monoT5 (3B)</td><td style="text-align:right">71.83</td><td style="text-align:right">68.89</td><td style="text-align:right">51.36</td></tr>
+<tr><td>MS MARCO</td><td>DeBERTa-large</td><td style="text-align:right">68.89</td><td style="text-align:right">61.38</td><td style="text-align:right">42.64</td></tr>
+<tr class="hl"><td>ChatGPT</td><td>DeBERTa-large</td><td style="text-align:right">70.66</td><td style="text-align:right">67.15</td><td style="text-align:right">53.03</td></tr>
+</table>
+</div>
+</div>
+<p class="takeaway">ChatGPT’s rankings are better training data than the usual labels.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Table 7 · 10K MS MARCO queries, about $40 of API calls</p><p class="fl">9</p></div>
+<aside>SAY: The third idea of the paper is distillation. GPT-4 and ChatGPT are expensive to run, so can we teach a small model to copy them? The authors took 10,000 training queries from MS MARCO and let ChatGPT rank 20 passages for each. That cost about 40 dollars. Then they trained a small model, DeBERTa-large, to imitate those rankings. Look at the two DeBERTa rows: trained on the normal MS MARCO labels it gets 42.6 on BEIR; trained on ChatGPT’s rankings it gets 53.0. That is better than ChatGPT itself, the teacher, at 49.4, and even better than monoT5 with 3 billion parameters. So ChatGPT’s rankings are better training data than the usual labels.</aside>
+</section>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+<title id="t">NovelEval, nDCG@10: paper versus our open models</title>
+<desc id="d">Horizontal bars. GPT-4 (paper) 90.45; RankZephyr-7B (ours) 89.17 plus or minus 0.78; Qwen2.5-7B zero-shot (ours) 79.67 plus or minus 2.80; GPT-3.5 (paper) 75.71; BM25 (paper) 55.77.</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; stroke-width: 1; }
+  .base { stroke: #c2c2c2; stroke-width: 1; }
+  .paper { fill: #257de0; }
+  .ours { fill: #f47230; }
+  .whisker { stroke: #191919; stroke-width: 1.5; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .title { font-size: 17px; font-weight: 600; }
+  .sub, .lab, .tick { font-size: 13px; }
+  .val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .base { stroke: #474747; }
+    .paper { fill: #338ced; }
+    .ours { fill: #e76624; }
+    .whisker { stroke: #efefef; }
+  }
+</style>
+<rect class="surface" x="0" y="0" width="760" height="350" rx="8"/>
+<text class="title ink" x="24" y="32">NovelEval, nDCG@10</text>
+<text class="sub ink2" x="24" y="52">21 questions written after GPT-4’s release, passages shuffled. Ours: mean ± sd over shuffles.</text>
+<rect class="paper" x="24" y="68" width="12" height="12" rx="2"/>
+<text class="lab ink2" x="42" y="79">Paper (GPT models, BM25)</text>
+<rect class="ours" x="214" y="68" width="12" height="12" rx="2"/>
+<text class="lab ink2" x="232" y="79">Ours (open 7B models on a laptop GPU)</text>
+<g>
+  <line class="grid" x1="347.5" y1="96" x2="347.5" y2="308"/>
+  <line class="grid" x1="465" y1="96" x2="465" y2="308"/>
+  <line class="grid" x1="582.5" y1="96" x2="582.5" y2="308"/>
+  <line class="grid" x1="700" y1="96" x2="700" y2="308"/>
+  <line class="base" x1="230" y1="96" x2="230" y2="308"/>
+</g>
+<text class="lab ink" x="220" y="119" text-anchor="end">GPT-4 (paper)</text>
+<path class="paper" d="M230,100 h421.1 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-421.1 z"><title>GPT-4 (paper): 90.45</title></path>
+<text class="val ink" x="663" y="119">90.5</text>
+<text class="lab ink" x="220" y="163" text-anchor="end">RankZephyr-7B (ours)</text>
+<path class="ours" d="M230,144 h415.1 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-415.1 z"><title>RankZephyr-7B (ours): 89.17 ± 0.78, 3 shuffles</title></path>
+<line class="whisker" x1="645.4" y1="158" x2="652.8" y2="158"/>
+<text class="val ink" x="661" y="163">89.2 ± 0.8</text>
+<text class="lab ink" x="220" y="207" text-anchor="end">Qwen2.5-7B, zero-shot (ours)</text>
+<path class="ours" d="M230,188 h370.4 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-370.4 z"><title>Qwen2.5-7B, zero-shot (ours): 79.67 ± 2.80, 5 shuffles</title></path>
+<line class="whisker" x1="591.2" y1="202" x2="617.6" y2="202"/>
+<line class="whisker" x1="591.2" y1="197" x2="591.2" y2="207"/>
+<line class="whisker" x1="617.6" y1="197" x2="617.6" y2="207"/>
+<text class="val ink" x="626" y="207">79.7 ± 2.8</text>
+<text class="lab ink" x="220" y="251" text-anchor="end">GPT-3.5 (paper)</text>
+<path class="paper" d="M230,232 h351.8 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-351.8 z"><title>GPT-3.5 (paper): 75.71</title></path>
+<text class="val ink" x="594" y="251">75.7</text>
+<text class="lab ink" x="220" y="295" text-anchor="end">BM25 (paper)</text>
+<path class="paper" d="M230,276 h258.1 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-258.1 z"><title>BM25 (paper): 55.77</title></path>
+<text class="val ink" x="500" y="295">55.8</text>
+<text class="tick ink2" x="230" y="328" text-anchor="middle">0</text>
+<text class="tick ink2" x="347.5" y="328" text-anchor="middle">25</text>
+<text class="tick ink2" x="465" y="328" text-anchor="middle">50</text>
+<text class="tick ink2" x="582.5" y="328" text-anchor="middle">75</text>
+<text class="tick ink2" x="700" y="328" text-anchor="middle">100</text>
+</svg>

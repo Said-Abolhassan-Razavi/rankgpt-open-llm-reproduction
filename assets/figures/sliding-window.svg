@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="t d">
+<title id="t">The sliding window of RankGPT</title>
+<desc id="d">The BM25 top 100 in ten blocks of ten. Nine windows of 20 passages, step 10, run from ranks 81 to 100 up to ranks 1 to 20; each overlaps the previous one by 10 passages.</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .block { fill: #efefef; stroke: #c2c2c2; stroke-width: 1; }
+  .win { fill: #257de0; }
+  .last { fill: #f47230; }
+  .wtext { fill: #ffffff; font-size: 12px; font-weight: 600; }
+  .arrow { stroke: #666666; stroke-width: 2; fill: none; }
+  .head { fill: #666666; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .title { font-size: 17px; font-weight: 600; }
+  .sub, .lab { font-size: 13px; }
+  .blk { font-size: 12px; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .block { fill: #303030; stroke: #474747; }
+    .win { fill: #2370cd; }
+    .last { fill: #e76624; }
+    .arrow { stroke: #9c9c9c; }
+    .head { fill: #9c9c9c; }
+  }
+</style>
+<rect class="surface" x="0" y="0" width="760" height="380" rx="8"/>
+<text class="title ink" x="24" y="32">The sliding window: 20 passages at a time, from the bottom up</text>
+<text class="sub ink2" x="24" y="52">Window 20, step 10: 9 model calls re-rank the BM25 top 100. Overlaps let a good passage climb to the top.</text>
+<text class="lab ink2" x="110" y="86" text-anchor="end">BM25 ranks</text>
+<rect class="block" x="120" y="72" width="58" height="22"/><text class="blk ink" x="149" y="87" text-anchor="middle">1–10</text>
+<rect class="block" x="180" y="72" width="58" height="22"/><text class="blk ink" x="209" y="87" text-anchor="middle">11–20</text>
+<rect class="block" x="240" y="72" width="58" height="22"/><text class="blk ink" x="269" y="87" text-anchor="middle">21–30</text>
+<rect class="block" x="300" y="72" width="58" height="22"/><text class="blk ink" x="329" y="87" text-anchor="middle">31–40</text>
+<rect class="block" x="360" y="72" width="58" height="22"/><text class="blk ink" x="389" y="87" text-anchor="middle">41–50</text>
+<rect class="block" x="420" y="72" width="58" height="22"/><text class="blk ink" x="449" y="87" text-anchor="middle">51–60</text>
+<rect class="block" x="480" y="72" width="58" height="22"/><text class="blk ink" x="509" y="87" text-anchor="middle">61–70</text>
+<rect class="block" x="540" y="72" width="58" height="22"/><text class="blk ink" x="569" y="87" text-anchor="middle">71–80</text>
+<rect class="block" x="600" y="72" width="58" height="22"/><text class="blk ink" x="629" y="87" text-anchor="middle">81–90</text>
+<rect class="block" x="660" y="72" width="58" height="22"/><text class="blk ink" x="689" y="87" text-anchor="middle">91–100</text>
+<text class="lab ink2" x="110" y="122" text-anchor="end">window 1</text>
+<rect class="win" x="600" y="108" width="118" height="20" rx="4"/><text class="wtext" x="659" y="122" text-anchor="middle">81–100</text>
+<text class="lab ink2" x="110" y="148" text-anchor="end">window 2</text>
+<rect class="win" x="540" y="134" width="118" height="20" rx="4"/><text class="wtext" x="599" y="148" text-anchor="middle">71–90</text>
+<text class="lab ink2" x="110" y="174" text-anchor="end">window 3</text>
+<rect class="win" x="480" y="160" width="118" height="20" rx="4"/><text class="wtext" x="539" y="174" text-anchor="middle">61–80</text>
+<text class="lab ink2" x="110" y="200" text-anchor="end">window 4</text>
+<rect class="win" x="420" y="186" width="118" height="20" rx="4"/><text class="wtext" x="479" y="200" text-anchor="middle">51–70</text>
+<text class="lab ink2" x="110" y="226" text-anchor="end">window 5</text>
+<rect class="win" x="360" y="212" width="118" height="20" rx="4"/><text class="wtext" x="419" y="226" text-anchor="middle">41–60</text>
+<text class="lab ink2" x="110" y="252" text-anchor="end">window 6</text>
+<rect class="win" x="300" y="238" width="118" height="20" rx="4"/><text class="wtext" x="359" y="252" text-anchor="middle">31–50</text>
+<text class="lab ink2" x="110" y="278" text-anchor="end">window 7</text>
+<rect class="win" x="240" y="264" width="118" height="20" rx="4"/><text class="wtext" x="299" y="278" text-anchor="middle">21–40</text>
+<text class="lab ink2" x="110" y="304" text-anchor="end">window 8</text>
+<rect class="win" x="180" y="290" width="118" height="20" rx="4"/><text class="wtext" x="239" y="304" text-anchor="middle">11–30</text>
+<text class="lab ink2" x="110" y="330" text-anchor="end">window 9</text>
+<rect class="last" x="120" y="316" width="118" height="20" rx="4"/><text class="wtext" x="179" y="330" text-anchor="middle">1–20</text>
+<text class="lab ink2" x="256" y="330">← the last window sets the final top 10</text>
+<text class="lab ink2" x="120" y="362">The calls run from window 1 to window 9: from the end of the BM25 list to its start.</text>
+</svg>

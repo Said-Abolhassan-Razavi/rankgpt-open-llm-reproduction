@@ -1,0 +1,16 @@
+<section id="contribution" class="alt">
+<div class="head">
+<p class="eyebrow">OUR CONTRIBUTION</p>
+<h2>What our pair adds beyond the paper</h2>
+</div>
+<div class="grid3">
+<div class="card blue"><p class="ct">No API, on a laptop</p><p class="cb">The method with an open 7B model in 4-bit on an 8 GB GPU: 13 hours for three full datasets.</p></div>
+<div class="card blue"><p class="ct">The class testbed, with statistics</p><p class="cb">All queries of three datasets, against the spring cross-encoder, with paired t-tests and bootstrap intervals.</p></div>
+<div class="card blue"><p class="ct">A dataset the paper skipped</p><p class="cb">ArguAna: 8 points above the cross-encoder, but not above BM25, like the paper’s Touche.</p></div>
+<div class="card"><p class="ct">How much the model reads</p><p class="cb">A 4,096-token model sees about 60% of each abstract; we traced one failure to it.</p></div>
+<div class="card"><p class="ct">Every answer logged</p><p class="cb">3,898 windows saved: output quality is measured, and every number can be recomputed without a GPU.</p></div>
+<div class="card"><p class="ct">Prompting at small scale</p><p class="cb">Eight methods with Flan-T5-large: the listwise method needs a large model.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · code: ir2-testbed, pairs/13-rankgpt</p><p class="fl">17</p></div>
+<aside>SAY: To sum up what we add beyond the paper. Top row: we ran the method without any paid API, on a laptop, in about 13 hours. We tested it on the class testbed, with all queries, against the cross-encoder from the spring course, with significance tests. And we added a dataset the paper did not use, ArguAna. Bottom row: we measured how much of each passage the model really reads, about 60 percent. We saved every answer of the model, so anyone can check our numbers without a GPU. And we compared eight prompting methods with a small model. Now, what did not work.</aside>
+</section>

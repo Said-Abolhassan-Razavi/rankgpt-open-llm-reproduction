@@ -1,0 +1,47 @@
+{
+ "scifact": {
+  "rankzephyr_w20s10_top50": {
+   "queries": 300,
+   "windows": 1200,
+   "window_size": 20,
+   "windows_capped_share": 1.0,
+   "cap_median": 102.0,
+   "cap_min": 86,
+   "cap_max": 139,
+   "passages_cut_share": 0.9701,
+   "candidate_words_mean": 179.3,
+   "seen_words_mean": 102.3,
+   "words_kept_share": 0.571
+  }
+ },
+ "nfcorpus": {
+  "rankzephyr_w20s10_top50": {
+   "queries": 323,
+   "windows": 1292,
+   "window_size": 20,
+   "windows_capped_share": 1.0,
+   "cap_median": 112.0,
+   "cap_min": 91,
+   "cap_max": 137,
+   "passages_cut_share": 0.9493,
+   "candidate_words_mean": 183.8,
+   "seen_words_mean": 110.5,
+   "words_kept_share": 0.6011
+  }
+ },
+ "arguana": {
+  "rankzephyr_w20s10_top20": {
+   "queries": 1406,
+   "windows": 1406,
+   "window_size": 20,
+   "windows_capped_share": 0.9545,
+   "cap_median": 133.0,
+   "cap_min": 54,
+   "cap_max": 195,
+   "passages_cut_share": 0.6741,
+   "candidate_words_mean": 158.8,
+   "seen_words_mean": 123.8,
+   "words_kept_share": 0.7796
+  }
+ }
+}

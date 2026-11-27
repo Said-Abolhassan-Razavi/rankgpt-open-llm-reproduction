@@ -1,0 +1,13 @@
+<section id="demo" class="alt">
+<div class="head">
+<p class="eyebrow">LIVE DEMO · AFTER THE TALK</p>
+<h2>Three queries: a win, a loss, and yours</h2>
+</div>
+<div class="grid3">
+<div class="card blue"><p class="ct">Hero · SciFact 1278</p><p class="cq">“The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.”</p><p class="cs">nDCG@10: BM25 28.9 · cross-encoder 28.9 · RankZephyr 100</p><p class="cb">The relevant abstract contradicts the claim without using its words; it moves from rank 10 to rank 1.</p></div>
+<div class="card"><p class="ct">Failure · SciFact 569</p><p class="cq">“In adult tissue, most T cells are memory T cells.”</p><p class="cs">nDCG@10: BM25 100 · cross-encoder 100 · RankZephyr 0</p><p class="cb">The supporting sentence starts at word 128; the passage was cut at 122 words, so the model never saw it.</p></div>
+<div class="card blue"><p class="ct">Wildcard · from the room</p><p class="cq">Backup: “crib death” (NFCorpus PLAIN-977)</p><p class="cs">nDCG@10: BM25 0 · cross-encoder 0 · RankZephyr 46.9</p><p class="cb">The model knows that crib death is sudden infant death syndrome; word matching does not.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · pairs/13-rankgpt/demo.py · 2-minute recording as fallback</p><p class="fl">19</p></div>
+<aside>SAY: We prepared three queries. The first is a win: a SciFact claim where the right abstract contradicts the claim without using the same words. BM25 and the cross-encoder put it at rank 10; our model moves it to rank 1. The second is a failure: the evidence sentence is at word 128, but the model only saw the first 122 words, so it missed it. The third is yours: give us a question, and we run it live. If nobody has one, we use “crib death”: the model knows this means sudden infant death syndrome, while word matching finds nothing. HOW: run demo.py with hero, fail or wild; the interactive mode takes a question from the room. Load the model before the session. If anything fails, play the 2-minute recording.</aside>
+</section>

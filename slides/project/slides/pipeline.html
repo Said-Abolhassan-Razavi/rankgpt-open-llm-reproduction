@@ -1,0 +1,27 @@
+<section id="pipeline">
+<div class="head">
+<p class="eyebrow">SPRING PIPELINE VS. THIS PAPER</p>
+<h2>Same first stage, a different re-ranker</h2>
+</div>
+<div class="rows">
+<div class="flow">
+<p class="rowlabel">SPRING COURSE</p>
+<div class="box"><p class="bt">BM25, top 100</p><p class="bb">Fast word matching</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="box"><p class="bt">Cross-encoder</p><p class="bb">MiniLM-L6, trained on MS MARCO; scores each document alone</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="box"><p class="bt">Sort by score</p><p class="bb">100 small model calls</p></div>
+</div>
+<div class="flow">
+<p class="rowlabel">RANKGPT</p>
+<div class="box"><p class="bt">BM25, top 100</p><p class="bb">Unchanged</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="box llm"><p class="bt">Chat LLM</p><p class="bb">No training; reads 20 passages at once and writes their order</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="box llm"><p class="bt">Sliding window</p><p class="bb">9 large LLM calls cover the top 100</p></div>
+</div>
+</div>
+<p class="takeaway">The re-ranker is no longer trained, and it orders a list instead of scoring one document.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13</p><p class="fl">3</p></div>
+<aside>SAY: In the spring course we built the top row. BM25 finds 100 candidates, then a cross-encoder, MiniLM, trained on MS MARCO, gives each document a score on its own, and we sort by that score. RankGPT keeps the same first step, BM25. But it replaces the cross-encoder with a chat model like ChatGPT. The chat model is not trained for this. It reads 20 passages at the same time and writes them in order. To cover 100 passages it uses a sliding window, which I explain in a moment. So two things change: the re-ranker is no longer trained, and it orders a whole list instead of scoring one document at a time.</aside>
+</section>

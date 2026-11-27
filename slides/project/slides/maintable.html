@@ -1,0 +1,18 @@
+<section id="maintable">
+<div class="head">
+<p class="eyebrow">THE PAPER · MAIN RESULTS (TABLE 1)</p>
+<h2>GPT-4 beats every trained re-ranker</h2>
+</div>
+<table>
+<tr><th style="width:36%">Re-ranker of the BM25 top 100</th><th style="width:22%">Training</th><th style="width:14%; text-align:right">DL19</th><th style="width:14%; text-align:right">DL20</th><th style="width:14%; text-align:right">BEIR avg</th></tr>
+<tr><td>BM25 alone</td><td>none</td><td style="text-align:right">50.58</td><td style="text-align:right">47.96</td><td style="text-align:right">43.42</td></tr>
+<tr><td>monoBERT (340M)</td><td>MS MARCO</td><td style="text-align:right">70.50</td><td style="text-align:right">67.28</td><td style="text-align:right">47.16</td></tr>
+<tr><td>monoT5 (3B)</td><td>MS MARCO</td><td style="text-align:right">71.83</td><td style="text-align:right">68.89</td><td style="text-align:right">51.36</td></tr>
+<tr><td>Cohere Rerank-v2</td><td>commercial</td><td style="text-align:right">73.22</td><td style="text-align:right">67.08</td><td style="text-align:right">49.45</td></tr>
+<tr><td>gpt-3.5-turbo</td><td>none (prompt)</td><td style="text-align:right">65.80</td><td style="text-align:right">62.91</td><td style="text-align:right">49.37</td></tr>
+<tr class="hl"><td>gpt-4 †</td><td>none (prompt)</td><td style="text-align:right">75.59</td><td style="text-align:right">70.56</td><td style="text-align:right">53.68</td></tr>
+</table>
+<p class="takeaway">With only a prompt, GPT-4 is best everywhere. GPT-3.5 is not.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · Table 1, nDCG@10 · † on BEIR, GPT-4 re-ranks GPT-3.5’s top 30</p><p class="fl">7</p></div>
+<aside>SAY: This is the paper’s main table. All the systems start from the same 100 passages found by BM25, so the only difference is the re-ranker. The numbers are nDCG@10: higher is better. The middle rows are models trained on MS MARCO, like the cross-encoder from our spring course. The last two rows are GPT models that were only given a prompt, with no training. GPT-4 is the best in every column: for example 75.6 on TREC DL19, against 71.8 for the best trained model, monoT5 with 3 billion parameters. GPT-3.5 is weaker: it loses to the trained models on TREC. So the answer to the title is: GPT-4, yes; ChatGPT, not quite. One detail: on BEIR, to save money, GPT-4 only re-ranks the top 30 from GPT-3.5.</aside>
+</section>

@@ -1,0 +1,31 @@
+name: checks
+
+# Runs on every push and pull request. No model, no GPU: it only checks that the code compiles
+# and that the saved logs still give the numbers reported in docs/results.md.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Our scripts compile
+        run: python -m py_compile qwen-zero-shot/run_noveleval_local.py qwen-zero-shot/closed_book_noveleval.py scripts/summarize_qwen.py
+
+      - name: The Qwen logs give the reported numbers
+        run: python scripts/summarize_qwen.py --check
+
+      - name: The figures and the paper's NovelEval data are present
+        run: |
+          test -f assets/figures/noveleval-ndcg10.svg
+          test -f assets/figures/testbed-ndcg10.svg
+          test -f assets/figures/sliding-window.svg
+          test -f upstream/RankGPT-main/NovelEval/qrels.txt

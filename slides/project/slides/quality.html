@@ -1,0 +1,30 @@
+<section id="quality" class="alt">
+<div class="head">
+<p class="eyebrow">BACKUP · OUR REPRODUCTION · WHAT THE MODEL ACTUALLY DID</p>
+<h2>Valid answers, but from shortened passages</h2>
+</div>
+<div class="grid2">
+<div class="card blue">
+<p class="ct">Output quality, every window logged</p>
+<table class="compact">
+<tr><th style="width:34%">Dataset</th><th style="width:33%; text-align:right">Valid rankings</th><th style="width:33%; text-align:right">Missing an id</th></tr>
+<tr><td>SciFact</td><td style="text-align:right">99.9%</td><td style="text-align:right">1.7%</td></tr>
+<tr><td>NFCorpus</td><td style="text-align:right">100%</td><td style="text-align:right">1.0%</td></tr>
+<tr><td>ArguAna</td><td style="text-align:right">99.6%</td><td style="text-align:right">0.7%</td></tr>
+</table>
+<p class="cb">Share of windows. A model trained to rank almost always follows the output format.</p>
+</div>
+<div class="card">
+<p class="ct">How much of each passage it reads</p>
+<table class="compact">
+<tr><th style="width:34%">Dataset</th><th style="width:33%; text-align:right">Words kept (median)</th><th style="width:33%; text-align:right">Share read</th></tr>
+<tr><td>SciFact</td><td style="text-align:right">102</td><td style="text-align:right">57%</td></tr>
+<tr><td>NFCorpus</td><td style="text-align:right">112</td><td style="text-align:right">60%</td></tr>
+<tr><td>ArguAna</td><td style="text-align:right">133</td><td style="text-align:right">78%</td></tr>
+</table>
+<p class="cb">To fit 4,096 tokens, 97% of SciFact passages were cut. It still beats the cross-encoder, which reads the whole text.</p>
+</div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · from the logs of all 3,898 windows</p><p class="fl">23</p></div>
+<aside>About 1.5 minutes. Left: we logged every model answer. With a ranking-trained model, broken outputs, repeated or missing ids, are rare, at most 1.7% of windows. Right: the price of the short context. On SciFact the model sees about 100 of the roughly 180 words of each abstract, 57%. It still beats the cross-encoder, which reads everything, but we have not measured how much the cut costs; one of our demo queries fails because of it.</aside>
+</section>

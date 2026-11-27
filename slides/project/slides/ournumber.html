@@ -1,0 +1,25 @@
+<section id="ournumber">
+<div class="head">
+<p class="eyebrow">OUR NUMBER · NOVELEVAL, REPRODUCED</p>
+<h2>An open 7B model on a laptop comes close to GPT-4</h2>
+</div>
+<div class="duo">
+<div class="bigcol">
+<div class="stat"><p class="big">89.2</p><p class="cap">nDCG@10, ours: RankZephyr-7B, mean of 3 shuffles</p></div>
+<div class="stat"><p class="bigref">90.5</p><p class="cap">nDCG@10, GPT-4 in the paper</p></div>
+</div>
+<div class="tablecol">
+<table>
+<tr><th style="width:46%">System</th><th style="width:18%; text-align:right">nDCG@1</th><th style="width:18%; text-align:right">nDCG@5</th><th style="width:18%; text-align:right">nDCG@10</th></tr>
+<tr><td>gpt-4 (paper)</td><td style="text-align:right">85.71</td><td style="text-align:right">87.49</td><td style="text-align:right">90.45</td></tr>
+<tr><td>gpt-3.5-turbo (paper)</td><td style="text-align:right">76.19</td><td style="text-align:right">74.15</td><td style="text-align:right">75.71</td></tr>
+<tr class="ours"><td>RankZephyr-7B 4-bit (ours)</td><td style="text-align:right">87.3 ± 3.0</td><td style="text-align:right">87.1 ± 1.7</td><td style="text-align:right">89.2 ± 0.8</td></tr>
+<tr><td>BM25 (paper)</td><td style="text-align:right">33.33</td><td style="text-align:right">45.96</td><td style="text-align:right">55.77</td></tr>
+<tr><td>BM25 (ours)</td><td style="text-align:right">30.95</td><td style="text-align:right">43.92</td><td style="text-align:right">55.36</td></tr>
+</table>
+</div>
+</div>
+<p class="takeaway">Close to GPT-4 on the paper’s own test, but our model learned from GPT’s rankings.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · same 21 questions, shuffled as in the paper, laptop GPU 8 GB</p><p class="fl">13</p></div>
+<aside>SAY: Here is the first number we produced ourselves. We ran the same 21 NovelEval questions, with the passages shuffled as in the paper, three times with different shuffles. Our model, RankZephyr with 7 billion parameters, gets 89.2 nDCG@10 on average. GPT-4 in the paper gets 90.5, and GPT-3.5 gets 75.7. Our BM25 gives 55.4, almost the same as the paper’s 55.8, which tells us our data and scoring are right. But I want to be honest about one thing: RankZephyr was trained on rankings made by GPT-3.5 and GPT-4. So this shows that GPT-4’s skill can be copied into a small model. It does not show that any small model can do this without training.</aside>
+</section>

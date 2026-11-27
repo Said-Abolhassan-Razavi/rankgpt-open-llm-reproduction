@@ -1,7 +1,9 @@
-# RankGPT reproduction notes
+# Lab notes: the Qwen2.5-7B zero-shot baseline
 
 Paper 13: "Is ChatGPT Good at Search?" (RankGPT). Presentation Fri Nov 27, 10:20; hand-in Wed Nov 25, 18:00.
-Everything below was measured on this laptop unless marked "published".
+Everything below was measured on this laptop unless marked "published". These are working notes written as the
+experiments ran (14–22 November 2026); the clean summary is in [`README.md`](README.md) and
+[`../docs/results.md`](../docs/results.md). Paths below are relative to this folder.
 
 ## Setup
 
@@ -12,7 +14,7 @@ Everything below was measured on this laptop unless marked "published".
 | Settings | temperature 0, seed 0, context 8192 tokens, answer capped at 300 new tokens |
 | Python | 3.12.10, virtual environment in `RankGPT\.venv` |
 | Packages added | litellm, tqdm, rank_bm25, scipy, pytrec-eval-terrier |
-| Code | `RankGPT-main/run_noveleval_local.py` (new). `rank_gpt.py` is unmodified: its prompt builder and answer parser are imported as they are; only the model call is replaced (Ollama instead of OpenAI) |
+| Code | `run_noveleval_local.py` (new). `rank_gpt.py` is unmodified: its prompt builder and answer parser are imported as they are; only the model call is replaced (Ollama instead of OpenAI) |
 | Not installed | Java and Pyserini (needed only for TREC DL19) |
 
 ## Speed
@@ -117,7 +119,7 @@ Timing per call (mean over seeds): prompt reading 2.60 s, generation 2.14 s, wal
 ## NovelEval contamination check: closed book (Nov 14)
 
 Question: does Qwen2.5-7B already know the NovelEval answers without reading any passage?
-Script: `RankGPT-main/closed_book_noveleval.py` (new). Log: `results/noveleval_closedbook_qwen2.5-7b.jsonl`.
+Script: `closed_book_noveleval.py` (new). Log: `results/noveleval_closedbook_qwen2.5-7b.jsonl`.
 Setting: each of the 21 questions alone, no passages, system prompt "Answer the question in one short sentence.",
 temperature 0, seed 0. One run. Reference answers are the paper's Table 8 as copied by us; all 21 were matched to
 a question in `queries.tsv` (none left over). **Not judged automatically: the "Mark" column is to be filled by hand.**
@@ -214,9 +216,8 @@ No Application Control block at any step: install, import test (including `scipy
    more recent and may know the answers. Checked closed book (section above); the table still has to be marked by hand.
 6. **Battery.** On battery the GPU ran at 30 W and generation was about a third slower.
 
-## Open items
+## Not done in this part
 
-- NovelEval BM25 ordering: is it close to the published 55.77? (Part 3, not started)
-- scipy diagnosis in `ir2-testbed`. (Part 4, not started)
-- TREC DL19 reproduction (needs Java and Pyserini).
-- Testbed row for `pairs/13-rankgpt` (folder not created yet).
+- NovelEval BM25 ordering (the main reproduction has it: 55.36, against the published 55.77).
+- TREC DL19 (needs Java and Pyserini).
+- The testbed row: done in the main reproduction with RankZephyr (`../rankzephyr-testbed/`).

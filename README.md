@@ -1,71 +1,142 @@
-# RankGPT with a local model
+# RankGPT, reproduced on a laptop
 
-A small reproduction of the main method of the paper
-["Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents"](https://arxiv.org/abs/2304.09542)
-(Sun et al., EMNLP 2023), done for a university seminar on information retrieval.
+[![checks](https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction/actions/workflows/checks.yml/badge.svg)](https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction/actions/workflows/checks.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/arXiv-2304.09542-b31b1b.svg)](https://arxiv.org/abs/2304.09542)
 
-The paper re-ranks search results by showing an LLM 20 passages at once and asking it to output them in order
-of relevance, for example `[3] > [1] > [2]`. The paper uses ChatGPT and GPT-4. Here the same prompt and the same
-answer parser are run with a free, open-source model on a laptop GPU instead, with no paid API.
+A reproduction of **“Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents”**
+([Sun et al., EMNLP 2023](https://arxiv.org/abs/2304.09542), Outstanding Paper Award), made for the
+Information Retrieval 2 seminar at Université Paris-Saclay (paper 13, presented on 27 November 2026).
 
-## Result so far
+The paper shows that a chat model such as GPT-4 can re-rank search results **with only a prompt and no
+training**, and beat re-rankers trained on large labelled datasets. We had no budget for the OpenAI API, so we
+reproduced the method with **open 7B models running locally on 8 GB laptop GPUs**.
 
-Dataset: NovelEval, the paper's own test set of 21 questions with 20 candidate passages each.
-Model: Qwen2.5-7B (4-bit) served by Ollama on an 8 GB laptop GPU.
-The 20 passages are randomly shuffled before re-ranking, as in the paper; scores are the mean over 5 shuffles.
+**Authors:** Said Abolhassan Razavi and Zening Wang (pair 13).
 
-| | nDCG@1 | nDCG@5 | nDCG@10 |
-|---|:-:|:-:|:-:|
-| Shuffled passages, before re-ranking (ours) | 33.81 | 31.81 | 41.57 |
-| **Re-ranked by Qwen2.5-7B (ours, mean ± sd over 5 seeds)** | **81.43 ± 1.99** | **76.92 ± 2.61** | **79.67 ± 2.80** |
-| gpt-3.5-turbo (published) | 76.19 | 74.15 | 75.71 |
-| gpt-4 (published) | 85.71 | 87.49 | 90.45 |
+---
 
-Things to keep in mind when reading this table:
+## In one minute
 
-- Only 32 of the 105 model answers were a complete, valid ranking. The others repeated or left out identifiers,
-  or stopped early. The paper's parser fills the gaps with the original order, so the scores hide these errors.
-- The score depends on the shuffle: the five seeds range from 76.76 to 83.18 nDCG@10.
-- The paper's shuffle is unknown and its numbers look like a single run, so the comparison is indicative only.
-- NovelEval was built in 2023 to be unseen by GPT-4. Qwen2.5 is more recent, so a closed-book check was run
-  (the model answers the 21 questions with no passages); the answers are in the notes.
+The method (“permutation generation”): show the model a query and 20 numbered passages, and ask it to write
+them in order of relevance, for example `[3] > [1] > [12] > …`. To re-rank 100 passages, a window of 20 slides
+from the bottom of the BM25 list to the top in steps of 10.
 
-All numbers, timings, problems and their details are in **[NOTES.md](NOTES.md)**.
+![The sliding window: nine windows of 20 passages, step 10, from ranks 81–100 up to ranks 1–20](assets/figures/sliding-window.svg)
 
-## What is in this repository
+We ran this method with **two different open models**, because they answer two different questions:
 
-| Path | What it is |
-|---|---|
-| [NOTES.md](NOTES.md) | Lab notes: setup, every result, timings and problems found |
-| [RankGPT-main/run_noveleval_local.py](RankGPT-main/run_noveleval_local.py) | Our script: re-ranks NovelEval with the local model |
-| [RankGPT-main/closed_book_noveleval.py](RankGPT-main/closed_book_noveleval.py) | Our script: asks the model the 21 questions with no passages |
-| [results/](results/) | One log file per run, with the raw model answer of every call |
-| [RankGPT-main/](RankGPT-main/) | The paper authors' code, unmodified (see Credits) |
+| | **Main reproduction** | **Zero-shot baseline** |
+|---|---|---|
+| Model | RankZephyr-7B (4-bit) | Qwen2.5-7B-Instruct (4-bit) |
+| Trained for ranking? | **Yes**, on GPT-3.5 and GPT-4 rankings: a distilled RankGPT | **No**, a general chat model |
+| Prompt | RankZephyr’s own template | The paper’s exact prompt and parser |
+| Question it answers | Can GPT-4’s ranking skill be copied into a small open model? | Does the paper’s claim hold: can a model rank with only a prompt? |
+| Datasets | NovelEval, SciFact, NFCorpus, ArguAna | NovelEval |
+| Done by | Zening | Said |
+| Folder | [`rankzephyr-testbed/`](rankzephyr-testbed/) | [`qwen-zero-shot/`](qwen-zero-shot/) |
 
-## How to run it
+## Main results
 
-Requirements: Windows or Linux, an NVIDIA GPU with about 6 GB of free memory, Python 3.10 or later, and [Ollama](https://ollama.com).
+**NovelEval** (the paper’s own test of 21 questions written after GPT-4’s release; nDCG@10, passages shuffled):
+
+![NovelEval nDCG@10: GPT-4 90.5, RankZephyr 89.2, Qwen2.5-7B 79.7, GPT-3.5 75.7, BM25 55.8](assets/figures/noveleval-ndcg10.svg)
+
+| System | nDCG@10 |
+|---|:-:|
+| BM25 (paper) | 55.77 |
+| gpt-3.5-turbo (paper) | 75.71 |
+| **Qwen2.5-7B, paper’s prompt (ours, 5 shuffles)** | **79.67 ± 2.80** |
+| **RankZephyr-7B (ours, 3 shuffles)** | **89.17 ± 0.78** |
+| gpt-4 (paper) | 90.45 |
+
+**Class testbed** (shared scorer, all test queries, nDCG@10 × 100, RankZephyr re-ranking the BM25 top 50; ArguAna top 20):
+
+![Class testbed nDCG@10 for BM25, the spring cross-encoder and RankZephyr on SciFact, NFCorpus and ArguAna](assets/figures/testbed-ndcg10.svg)
+
+| Dataset | BM25 | Cross-encoder (spring course) | RankZephyr | Δ vs. cross-encoder [95% CI] | p |
+|---|:-:|:-:|:-:|:-:|:-:|
+| SciFact (300 q) | 67.6 | 68.8 | **74.0** | +5.2 [+2.3, +8.1] | 0.0006 |
+| NFCorpus (323 q) | 32.1 | 34.7 | **36.1** | +1.4 [+0.2, +2.6] | 0.026 |
+| ArguAna (1,406 q) | 51.6 | 42.2 | **50.4** | +8.2 [+6.2, +10.0] | < 0.001 |
+
+What this means, in short:
+
+- **The method works with open models on a laptop.** On SciFact and NFCorpus our gains over BM25 (+6.4, +4.0)
+  are of the same size as the paper’s GPT models (GPT-3.5: +2.5, +4.9; GPT-4: +7.1, +7.7).
+- **Training on GPT’s rankings matters a lot.** On NovelEval the general model reaches GPT-3.5’s level (79.7),
+  the ranking-trained model almost GPT-4’s (89.2). And only **30%** of the general model’s answers are valid
+  rankings, against **more than 99%** for RankZephyr.
+- **It is not a free win.** It is slow (about 13 hours for the three testbed datasets) and on ArguAna it does
+  not beat plain BM25. See [what did not work](docs/limitations.md).
+
+All numbers, with their sources, are in [`docs/results.md`](docs/results.md).
+
+## Repository map
 
 ```
-ollama pull qwen2.5:7b
-pip install tqdm pytrec-eval-terrier
-cd RankGPT-main
-python run_noveleval_local.py                              # one query, to check that everything works
-python run_noveleval_local.py --limit 21 --shuffle-seed 0  # all 21 queries, shuffled with seed 0
-python closed_book_noveleval.py                            # the closed-book check
+.
+├── README.md                 this page
+├── LICENSE                   Apache 2.0 (our code)
+├── CITATION.cff              how to cite this repository (GitHub's "Cite this repository" button)
+├── .github/workflows/        automatic checks on every push (no GPU needed)
+├── assets/figures/           the figures on this page (SVG, light and dark mode)
+├── data/                     where each dataset comes from and how to get it
+├── scripts/                  tools that rebuild the results tables from the saved logs
+├── docs/                     everything explained in plain words
+│   ├── paper-summary.md      what the paper did, with its tables
+│   ├── reproduction-setup.md what we kept from the paper and what we changed, and why
+│   ├── results.md            every result, ours and the paper's, side by side
+│   ├── datasets-coverage.md  which datasets the paper used and which we used
+│   ├── limitations.md        what did not work
+│   └── discussant-qa.md      short answers to the questions we expect
+├── rankzephyr-testbed/       MAIN REPRODUCTION (Zening): RankZephyr, class testbed, distillation, prompting study
+│   ├── REPORT.md             full report of this part
+│   ├── pair13-submission/    the folder submitted to the class testbed (pairs/13-rankgpt)
+│   └── rankgpt-repro/        research code, model answers (cache), result files
+├── qwen-zero-shot/           ZERO-SHOT BASELINE (Said): Qwen2.5-7B with the paper's exact prompt
+│   ├── run_noveleval_local.py, closed_book_noveleval.py
+│   ├── results/              one log per run, with every raw model answer
+│   └── NOTES.md              lab notes: every number, timing and problem
+├── slides/                   the presentation: outline and speaker script
+└── upstream/RankGPT-main/    the paper authors' original code, unchanged (Apache 2.0)
 ```
 
-Each run writes a log to `results/` and refuses to overwrite an existing one. On the laptop used here one
-re-ranking call takes about 7 seconds, so 21 queries take about two and a half minutes.
+## How to run
 
-## Status
+Each part has its own instructions:
 
-Work in progress. Still to do: the TREC DL19 benchmark with the full sliding window, and the seminar's shared
-test datasets (SciFact, NFCorpus, ArguAna).
+- **Zero-shot baseline (Qwen):** [`qwen-zero-shot/README.md`](qwen-zero-shot/README.md). Needs
+  [Ollama](https://ollama.com) and about 5 GB of GPU memory; 21 queries take about 2.5 minutes.
+- **Main reproduction (RankZephyr):** [`rankzephyr-testbed/rankgpt-repro/README.md`](rankzephyr-testbed/rankgpt-repro/README.md)
+  and [`rankzephyr-testbed/pair13-submission/README.md`](rankzephyr-testbed/pair13-submission/README.md).
+  Every model answer is saved, so all tables can be rebuilt **without a GPU**.
+- **Class testbed:** [github.com/kimgerdes/ir2-testbed](https://github.com/kimgerdes/ir2-testbed), where our row
+  lives in `pairs/13-rankgpt`.
+- **Check the numbers without a GPU:** `python scripts/summarize_qwen.py --check` rebuilds the Qwen tables from the
+  saved logs; the same check runs automatically on GitHub after every push.
 
 ## Credits
 
-The folder `RankGPT-main` is the official code of the paper, from
-[github.com/sunnweiwei/RankGPT](https://github.com/sunnweiwei/RankGPT), by Weiwei Sun and co-authors, under the
-Apache 2.0 licence ([LICENSE.txt](RankGPT-main/LICENSE.txt)). The only files added to that folder are the two
-scripts listed above; the authors' files are unchanged.
+- **The paper and its code:** Weiwei Sun, Lingyong Yan, Xinyu Ma, Pengjie Ren, Dawei Yin, Zhaochun Ren and
+  co-authors. Their code is in [`upstream/RankGPT-main`](upstream/RankGPT-main), from
+  [github.com/sunnweiwei/RankGPT](https://github.com/sunnweiwei/RankGPT), unchanged, under Apache 2.0.
+- **RankZephyr:** Pradeep, Sharifymoghaddam and Lin (University of Waterloo), `castorini/rank_zephyr_7b_v1_full`.
+- **llm-rankers** (Zhuang et al.), vendored and patched in `rankzephyr-testbed/rankgpt-repro/third_party/`.
+- **Class testbed and seminar:** Kim Gerdes, IR 2, Université Paris-Saclay.
+- **AI assistance:** both parts were built with the help of Claude Code, an AI coding assistant. All numbers come
+  from logged runs in this repository and can be checked against the saved model answers.
+
+## Citation
+
+As given by the authors in their repository:
+
+```bibtex
+@article{Sun2023IsCG,
+  title   = {Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agent},
+  author  = {Weiwei Sun and Lingyong Yan and Xinyu Ma and Pengjie Ren and Dawei Yin and Zhaochun Ren},
+  journal = {ArXiv},
+  year    = {2023},
+  volume  = {abs/2304.09542}
+}
+```

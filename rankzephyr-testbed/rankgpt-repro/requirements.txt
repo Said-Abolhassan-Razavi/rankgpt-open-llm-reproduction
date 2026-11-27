@@ -1,0 +1,20 @@
+# core
+torch>=2.4
+transformers>=4.45
+accelerate>=0.30
+bitsandbytes>=0.45
+sentence-transformers>=3.0
+sentencepiece
+protobuf
+# first stage + eval
+bm25s>=0.2
+PyStemmer
+pytrec-eval-terrier
+scipy
+numpy
+pandas
+tqdm
+ftfy
+# llm-rankers (vendored) imports these at module level
+openai
+tiktoken

@@ -1,0 +1,22 @@
+<section id="noveldetail">
+<div class="head">
+<p class="eyebrow">BACKUP · OUR REPRODUCTION · NOVELEVAL IN DETAIL</p>
+<h2>4-bit costs nothing; order barely matters</h2>
+</div>
+<table class="compact">
+<tr><th style="width:40%">System</th><th style="width:18%">Input order</th><th style="width:14%; text-align:right">nDCG@1</th><th style="width:14%; text-align:right">nDCG@5</th><th style="width:14%; text-align:right">nDCG@10</th></tr>
+<tr><td>RankZephyr, full precision (RankZephyr paper)</td><td>released</td><td style="text-align:right">92.86</td><td style="text-align:right">86.15</td><td style="text-align:right">89.34</td></tr>
+<tr class="ours"><td>RankZephyr, 4-bit (ours)</td><td>released</td><td style="text-align:right">92.86</td><td style="text-align:right">88.25</td><td style="text-align:right">89.46</td></tr>
+<tr class="ours"><td>RankZephyr, 4-bit (ours)</td><td>BM25</td><td style="text-align:right">83.33</td><td style="text-align:right">85.22</td><td style="text-align:right">88.89</td></tr>
+<tr class="ours"><td>RankZephyr, 4-bit (ours)</td><td>shuffled, 3 seeds</td><td style="text-align:right">87.30 ± 2.97</td><td style="text-align:right">87.09 ± 1.74</td><td style="text-align:right">89.17 ± 0.78</td></tr>
+<tr><td>Cross-encoder MiniLM-L6 (testbed’s ce)</td><td>any</td><td style="text-align:right">73.81</td><td style="text-align:right">72.94</td><td style="text-align:right">77.08</td></tr>
+<tr><td>BM25 (ours, one index per question)</td><td>none</td><td style="text-align:right">30.95</td><td style="text-align:right">43.92</td><td style="text-align:right">55.36</td></tr>
+</table>
+<div class="points">
+<div class="point"><p class="pt">4-bit is enough</p><p class="pb">89.46 against 89.34 in full precision, on the same released order.</p></div>
+<div class="point"><p class="pt">Order: under 1 point</p><p class="pb">nDCG@10 moves by less than 1 point between orders; nDCG@1 by up to 10.</p></div>
+<div class="point"><p class="pt">Not the paper’s case</p><p class="pb">The paper’s 65.8 → 25.2 drop was a 100-passage sliding window; here it is one window of 20.</p></div>
+</div>
+<div class="footer"><p class="fl">RankGPT · pair 13 · 21 questions, 105 windows, 104 well-formed</p><p class="fl">22</p></div>
+<aside>About 1.5 minutes; optional. Two checks behind our main number. First, quantisation: on the released order our 4-bit model gives 89.46, the RankZephyr authors report 89.34 in full precision, so compressing the model to fit the laptop costs nothing we can measure on these 21 questions. Second, the input order: shuffled, BM25 or released order changes nDCG@10 by less than a point. That does not contradict the paper’s order sensitivity: with only 20 passages there is a single window, so nothing has to climb through several windows. The cross-encoder from the spring course gets 77.1 here.</aside>
+</section>

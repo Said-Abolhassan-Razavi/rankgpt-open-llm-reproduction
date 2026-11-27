@@ -3,7 +3,7 @@
 If the model already knows the answers, NovelEval is not a "novel" test for it.
 The script does not judge the answers: it prints question | reference answer | model answer, to be marked by hand.
 
-Usage (from the RankGPT-main folder):
+Usage (from the qwen-zero-shot folder):
     python closed_book_noveleval.py
 An existing log file is never overwritten unless --overwrite is given.
 """
@@ -15,8 +15,8 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-QUERIES = HERE / "NovelEval" / "queries.tsv"
-OUT_DIR = HERE.parent / "results"
+QUERIES = HERE.parent / "upstream" / "RankGPT-main" / "NovelEval" / "queries.tsv"
+OUT_DIR = HERE / "results"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 SYSTEM = "Answer the question in one short sentence."
 

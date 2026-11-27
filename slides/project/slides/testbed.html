@@ -1,0 +1,16 @@
+<section id="testbed">
+<div class="head">
+<p class="eyebrow">OUR TESTBED ROW · SHARED SCORER, ALL TEST QUERIES</p>
+<h2>Better than the spring cross-encoder on all three</h2>
+</div>
+<table>
+<tr><th style="width:16%">Dataset</th><th style="width:11%; text-align:right">BM25</th><th style="width:17%; text-align:right">Cross-encoder</th><th style="width:15%; text-align:right">RankZephyr</th><th style="width:28%; text-align:right">Δ vs. cross-encoder [95% CI]</th><th style="width:13%; text-align:right">p</th></tr>
+<tr><td>SciFact</td><td style="text-align:right">67.6</td><td style="text-align:right">68.8</td><td style="text-align:right">74.0</td><td style="text-align:right">+5.2 [+2.3, +8.1]</td><td style="text-align:right">0.0006</td></tr>
+<tr><td>NFCorpus</td><td style="text-align:right">32.1</td><td style="text-align:right">34.7</td><td style="text-align:right">36.1</td><td style="text-align:right">+1.4 [+0.2, +2.6]</td><td style="text-align:right">0.026</td></tr>
+<tr><td>ArguAna</td><td style="text-align:right">51.6</td><td style="text-align:right">42.2</td><td style="text-align:right">50.4</td><td style="text-align:right">+8.2 [+6.2, +10.0]</td><td style="text-align:right">&lt; 0.001</td></tr>
+</table>
+<p class="small">nDCG@10 × 100 · 300 / 323 / 1,406 queries · paired t-test and bootstrap 95% CI from the testbed’s scorer · RankZephyr re-ranks the BM25 top 50 (ArguAna: top 20).</p>
+<p class="takeaway">All three wins are significant (p &lt; 0.05). On ArguAna, plain BM25 is still better.</p>
+<div class="footer"><p class="fl">RankGPT · pair 13 · ir2-testbed, pairs/13-rankgpt</p><p class="fl">14</p></div>
+<aside>SAY: This is our row in the class table. The testbed has three datasets, and we used all their test queries, with the same scoring script as everyone in the class. We compare with the cross-encoder from the spring course, because that is exactly the part our method replaces. RankZephyr is better on all three datasets: plus 5.2 points on SciFact, plus 1.4 on NFCorpus and plus 8.2 on ArguAna. The p-values are all below 0.05, and the 95 percent intervals do not include zero, so these are real differences, not noise. One thing to notice: on ArguAna, plain BM25, at 51.6, is still a bit better than our model. I come back to that at the end.</aside>
+</section>
