@@ -1,0 +1,26 @@
+dataset,system,source,model_type,metric,value,sd,runs,n_queries,depth,notes
+NovelEval,BM25,paper,lexical,ndcg@10,55.77,,1,21,20,Table 3
+NovelEval,monoT5-3B,paper,trained re-ranker,ndcg@10,84.62,,1,21,20,Table 3
+NovelEval,gpt-3.5-turbo,paper,prompted LLM (API),ndcg@10,75.71,,1,21,20,Table 3; shuffled input
+NovelEval,gpt-4,paper,prompted LLM (API),ndcg@10,90.45,,1,21,20,Table 3; shuffled input
+NovelEval,BM25,ours,lexical,ndcg@10,55.36,,1,21,20,one index per question
+NovelEval,cross-encoder MiniLM-L6 (testbed ce),ours,trained re-ranker,ndcg@10,77.08,,1,21,20,
+NovelEval,Qwen2.5-7B-Instruct 4-bit (paper's prompt),ours,general LLM (local),ndcg@10,79.67,2.80,5,21,20,shuffled input; 32 of 105 answers complete
+NovelEval,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,89.17,0.78,3,21,20,shuffled input
+NovelEval,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,88.89,,1,21,20,BM25 input order
+NovelEval,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,89.46,,1,21,20,released input order
+SciFact,BM25,paper,lexical,ndcg@10,67.89,,1,300,100,Table 1; Pyserini BM25
+SciFact,gpt-3.5-turbo,paper,prompted LLM (API),ndcg@10,70.43,,1,300,100,Table 1
+SciFact,gpt-4,paper,prompted LLM (API),ndcg@10,74.95,,1,300,30,Table 1; re-ranks gpt-3.5 top 30
+SciFact,BM25,ours,lexical,ndcg@10,67.6,,1,300,,class testbed BM25
+SciFact,cross-encoder MiniLM-L6 (testbed ce),ours,trained re-ranker,ndcg@10,68.8,,1,300,100,class testbed baseline
+SciFact,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,74.0,,1,300,50,vs ce +5.2 [+2.3 +8.1] p=0.0006
+NFCorpus,BM25,paper,lexical,ndcg@10,30.75,,1,323,100,Table 1; Pyserini BM25
+NFCorpus,gpt-3.5-turbo,paper,prompted LLM (API),ndcg@10,35.62,,1,323,100,Table 1
+NFCorpus,gpt-4,paper,prompted LLM (API),ndcg@10,38.47,,1,323,30,Table 1; re-ranks gpt-3.5 top 30
+NFCorpus,BM25,ours,lexical,ndcg@10,32.1,,1,323,,class testbed BM25
+NFCorpus,cross-encoder MiniLM-L6 (testbed ce),ours,trained re-ranker,ndcg@10,34.7,,1,323,100,class testbed baseline
+NFCorpus,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,36.1,,1,323,50,vs ce +1.4 [+0.2 +2.6] p=0.026
+ArguAna,BM25,ours,lexical,ndcg@10,51.6,,1,1406,,class testbed BM25 (RankZephyr report: 51.43)
+ArguAna,cross-encoder MiniLM-L6 (testbed ce),ours,trained re-ranker,ndcg@10,42.2,,1,1406,100,class testbed baseline
+ArguAna,RankZephyr-7B 4-bit,ours,ranking-trained LLM (local),ndcg@10,50.4,,1,1406,20,vs ce +8.2 [+6.2 +10.0] p<0.001; not in the paper
