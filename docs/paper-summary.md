@@ -42,8 +42,8 @@ the missing passages in their old order.
 |---|:-:|:-:|:-:|
 | text-curie-001 (about 6.7B) | 41.53 | 49.76 | 54.21 |
 | text-davinci-003 (about 175B) | 50.58 | 45.37 | 61.50 |
-| gpt-3.5-turbo | — | — | 65.80 |
-| gpt-4 | — | — | 75.59 |
+| gpt-3.5-turbo | not tested | not tested | 65.80 |
+| gpt-4 | not tested | not tested | 75.59 |
 
 Asking for an order works better than asking for scores. The chat models were only tested with ordering.
 
@@ -111,8 +111,8 @@ GPT-4 still trails the trained model in Bengali, Telugu and Thai.
 
 | Trained on | Model | DL19 | DL20 | BEIR avg |
 |---|---|:-:|:-:|:-:|
-| — | BM25 | 50.58 | 47.96 | 43.42 |
-| — | ChatGPT (the teacher) | 65.80 | 62.91 | 49.37 |
+| nothing | BM25 | 50.58 | 47.96 | 43.42 |
+| nothing | ChatGPT (the teacher) | 65.80 | 62.91 | 49.37 |
 | MS MARCO labels | monoT5 (3B) | 71.83 | 68.89 | 51.36 |
 | MS MARCO labels | DeBERTa-large | 68.89 | 61.38 | 42.64 |
 | MS MARCO labels | LLaMA-7B | 69.24 | 58.97 | 47.71 |

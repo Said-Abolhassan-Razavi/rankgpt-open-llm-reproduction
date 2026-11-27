@@ -13,10 +13,10 @@ describes. One window of 20 per query.
 
 | System | Input order | nDCG@1 | nDCG@5 | nDCG@10 |
 |---|---|:-:|:-:|:-:|
-| BM25 (paper) | — | 33.33 | 45.96 | 55.77 |
-| BM25 (ours, one index per question) | — | 30.95 | 43.92 | 55.36 |
-| monoT5-3B (paper) | — | 83.33 | 78.38 | 84.62 |
-| Cross-encoder MiniLM-L6 (testbed’s `ce`, ours) | — | 73.81 | 72.94 | 77.08 |
+| BM25 (paper) | not applicable | 33.33 | 45.96 | 55.77 |
+| BM25 (ours, one index per question) | not applicable | 30.95 | 43.92 | 55.36 |
+| monoT5-3B (paper) | not applicable | 83.33 | 78.38 | 84.62 |
+| Cross-encoder MiniLM-L6 (testbed’s `ce`, ours) | not applicable | 73.81 | 72.94 | 77.08 |
 | gpt-3.5-turbo (paper) | shuffled | 76.19 | 74.15 | 75.71 |
 | **Qwen2.5-7B, paper’s prompt (ours)** | shuffled, 5 seeds | 81.43 ± 1.99 | 76.92 ± 2.61 | **79.67 ± 2.80** |
 | **RankZephyr-7B 4-bit (ours)** | shuffled, 3 seeds | 87.30 ± 2.97 | 87.09 ± 1.74 | **89.17 ± 0.78** |

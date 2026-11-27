@@ -121,8 +121,8 @@ can climb a little in every window and end at the top.
 |---|:-:|:-:|:-:|
 | text-curie-001 (≈ 6.7B) | 41.53 | 49.76 | **54.21** |
 | text-davinci-003 (≈ 175B) | 50.58 | 45.37 | **61.50** |
-| gpt-3.5-turbo | — | — | **65.80** |
-| gpt-4 | — | — | **75.59** |
+| gpt-3.5-turbo | not tested | not tested | **65.80** |
+| gpt-4 | not tested | not tested | **75.59** |
 
 Asking for an order works better than asking for scores. The chat models were tested with ordering only.
 
@@ -160,7 +160,7 @@ GPT-4 beats the best supervised model by **+2.7** (TREC), **+2.3** (BEIR) and **
 |---|---|:-:|:-:|:-:|
 | MS MARCO labels | DeBERTa-large | 68.89 | 61.38 | 42.64 |
 | **ChatGPT’s rankings** | **DeBERTa-large** | 70.66 | 67.15 | **53.03** |
-| — (the teacher) | ChatGPT | 65.80 | 62.91 | 49.37 |
+| nothing (it is the teacher) | ChatGPT | 65.80 | 62.91 | 49.37 |
 | MS MARCO labels | monoT5 (3B) | 71.83 | 68.89 | 51.36 |
 
 The small student beats both its teacher and the 3B monoT5 on BEIR.
@@ -225,9 +225,9 @@ the paper does, and kept the first run only as a documented mistake.
 
 | System | Input order | nDCG@1 | nDCG@5 | nDCG@10 |
 |---|---|:-:|:-:|:-:|
-| BM25 (paper) | — | 33.33 | 45.96 | 55.77 |
-| BM25 (ours, one index per question) | — | 30.95 | 43.92 | 55.36 |
-| Cross-encoder MiniLM-L6 (ours) | — | 73.81 | 72.94 | 77.08 |
+| BM25 (paper) | not applicable | 33.33 | 45.96 | 55.77 |
+| BM25 (ours, one index per question) | not applicable | 30.95 | 43.92 | 55.36 |
+| Cross-encoder MiniLM-L6 (ours) | not applicable | 73.81 | 72.94 | 77.08 |
 | gpt-3.5-turbo (paper) | shuffled | 76.19 | 74.15 | 75.71 |
 | **Qwen2.5-7B, paper’s prompt (ours)** | shuffled, 5 seeds | 81.43 ± 1.99 | 76.92 ± 2.61 | **79.67 ± 2.80** |
 | **RankZephyr-7B 4-bit (ours)** | shuffled, 3 seeds | 87.30 ± 2.97 | 87.09 ± 1.74 | **89.17 ± 0.78** |
@@ -309,7 +309,7 @@ Same direction as the paper; our much smaller student stays below the cross-enco
 | Query generation | 70.17 | 2 |
 | Permutation generation (windows of 4) | 68.32 | 120 |
 | Pairwise, bubblesort (best) | 75.90 | 339 |
-| *BM25 on these queries* | *71.65* | — |
+| *BM25 on these queries* | *71.65* | none |
 
 Relevance generation is the worst, as in the paper; at this size the listwise method does not beat BM25. All eight
 methods: [`docs/results.md`](docs/results.md#8-ways-to-ask-a-small-model-flan-t5-large-780m).
@@ -320,7 +320,7 @@ methods: [`docs/results.md`](docs/results.md#8-ways-to-ask-a-small-model-flan-t5
 |---|:-:|:-:|
 | RankZephyr-7B, laptop GPU (8 GB) | 13.5 s | ≈ 13 h for SciFact, NFCorpus and ArguAna (3,898 windows) |
 | Qwen2.5-7B through Ollama | 7.0 s | ≈ 2.5 min for 21 NovelEval queries |
-| Cross-encoder (spring course) | — | minutes for the same candidates |
+| Cross-encoder (spring course) | not measured | minutes for the same candidates |
 
 Every number, with its source: [`docs/results.md`](docs/results.md). In one machine-readable table:
 [`results/summary.csv`](results/summary.csv).
