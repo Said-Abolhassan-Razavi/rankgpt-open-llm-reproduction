@@ -9,7 +9,7 @@ authors:
     given-names: "Zening"
 date-released: 2026-11-27
 license: Apache-2.0
-repository-code: "https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction"
+repository-code: "https://github.com/Said-Abolhassan-Razavi/rankgpt-open-llm-reproduction"
 keywords:
   - information retrieval
   - re-ranking

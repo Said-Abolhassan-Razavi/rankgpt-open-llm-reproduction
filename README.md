@@ -1,6 +1,6 @@
 # RankGPT, reproduced on a laptop
 
-[![checks](https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction/actions/workflows/checks.yml/badge.svg)](https://github.com/Said-Abolhassan-Razavi/rankgpt-local-reproduction/actions/workflows/checks.yml)
+[![checks](https://github.com/Said-Abolhassan-Razavi/rankgpt-open-llm-reproduction/actions/workflows/checks.yml/badge.svg)](https://github.com/Said-Abolhassan-Razavi/rankgpt-open-llm-reproduction/actions/workflows/checks.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/arXiv-2304.09542-b31b1b.svg)](https://arxiv.org/abs/2304.09542)
 
