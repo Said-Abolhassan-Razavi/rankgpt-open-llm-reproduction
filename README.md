@@ -27,7 +27,6 @@ Information Retrieval 2 seminar · Université Paris-Saclay · Pair 13 · Novemb
 - [Quick start](#quick-start)
 - [Repository structure](#repository-structure)
 - [Documentation](#documentation)
-- [Team](#team)
 - [Acknowledgements](#acknowledgements)
 - [License and citation](#license-and-citation)
 
@@ -160,13 +159,6 @@ Everything else, including the RankZephyr runs: [`docs/how-to-reproduce.md`](doc
 | [How to reproduce](docs/how-to-reproduce.md) | How do I check or rerun everything? |
 | [Prepared answers](docs/discussant-qa.md) | Short answers to the questions we expect |
 | [Glossary](docs/glossary.md) | BM25, nDCG@10, cross-encoder, zero-shot, … |
-
-## Team
-
-| | Main contributions |
-|---|---|
-| **Zening Wang** | Main reproduction with RankZephyr-7B: NovelEval, the full class testbed (SciFact, NFCorpus, ArguAna), distillation with a MiniLM student, the comparison of eight prompting methods with Flan-T5, the class-testbed submission and the demo script |
-| **Said Abolhassan Razavi** | Zero-shot baseline with Qwen2.5-7B and the paper’s exact code: NovelEval with five shuffle seeds, output-format analysis, closed-book contamination check; presentation slides and speaker script; this repository and its documentation |
 
 ## Acknowledgements
 

@@ -14,12 +14,12 @@
 
 ## What we tested
 
-| Who | Model | Datasets |
+| Experiment | Model | Datasets |
 |---|---|---|
-| Zening | RankZephyr-7B | NovelEval; SciFact (300 queries, top 50); NFCorpus (323, top 50); ArguAna (1,406, top 20) |
-| Zening | MiniLM-L6 student on the paper’s ChatGPT rankings | SciFact, NFCorpus, ArguAna, NovelEval |
-| Zening | Flan-T5-large, 8 prompting methods | SciFact, first 100 queries |
-| Said | Qwen2.5-7B with the paper’s prompt | NovelEval (5 shuffles), plus a closed-book check |
+| Main reproduction | RankZephyr-7B | NovelEval; SciFact (300 queries, top 50); NFCorpus (323, top 50); ArguAna (1,406, top 20) |
+| Distillation | MiniLM-L6 student on the paper’s ChatGPT rankings | SciFact, NFCorpus, ArguAna, NovelEval |
+| Prompting methods | Flan-T5-large, 8 methods | SciFact, first 100 queries |
+| Zero-shot baseline | Qwen2.5-7B with the paper’s prompt | NovelEval (5 shuffles), plus a closed-book check |
 
 ## Overlap
 

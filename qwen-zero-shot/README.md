@@ -1,6 +1,6 @@
 # Zero-shot baseline: Qwen2.5-7B with the paper’s exact prompt
 
-**Author:** Said Abolhassan Razavi. **Status:** complete, NovelEval only.
+**Status:** complete, NovelEval only.
 
 ## Why this experiment exists
 

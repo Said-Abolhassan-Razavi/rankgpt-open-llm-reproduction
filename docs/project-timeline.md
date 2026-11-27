@@ -8,4 +8,4 @@
 | 21–22 Nov | Paper tables checked digit by digit against arXiv v3; slides and speaker script written. |
 | 25 Nov | Deadline for the hand-in to the class testbed (`pairs/13-rankgpt`). |
 | 27 Nov | Presentation in the IR 2 seminar; this repository restructured and documented. |
-| 4 Dec | Deadline for the short report, including who did what. |
+| 4 Dec | Deadline for the short report. |

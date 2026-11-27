@@ -1,6 +1,6 @@
 # RankGPT reproduction: team package (IR2, pair 13)
 
-> **In this repository:** this folder is the main reproduction (RankZephyr-7B), by Zening Wang. It is copied from
+> **In this repository:** this folder is the main reproduction (RankZephyr-7B). It is copied from
 > the team package as it was on 18 November 2026, with one exception: the downloaded datasets
 > (`rankgpt-repro/data/processed/` and `rankgpt-repro/data/raw/beir/`, about 98 MB) are left out; the scripts
 > `rankgpt-repro/scripts/01_prepare_data.py` and `01b_candidates_from_testbed.py` rebuild them. The Python path in
